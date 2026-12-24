@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科目三理论知识课堂 · 互动刷题（东方时尚 C2）</title>
+<style>
+  :root {
+    --navy: #0f2747;
+    --navy-2: #173d68;
+    --ink: #1b2a3a;
+    --muted: #5c6c7d;
+    --bg: #f2f5f9;
+    --card: #ffffff;
+    --line: #e3e9f1;
+    --amber: #f59e0b;
+    --amber-deep: #b45309;
+    --amber-soft: #fff7e6;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --green: #0f766e;
+    --green-soft: #ecfdf5;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --shadow: 0 3px 14px rgba(15, 39, 71, .06);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: 264px; height: 100vh;
+    overflow-y: auto; padding: 26px 16px 22px;
+    background: linear-gradient(180deg, #0c223e 0%, #12365f 100%);
+    color: #fff; z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 20px; }
+  .brand-icon {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex: none; box-shadow: 0 4px 12px rgba(245, 158, 11, .35);
+  }
+  .brand h1 { font-size: 18px; margin: 0; line-height: 1.3; letter-spacing: .5px; }
+  .brand p { margin: 2px 0 0; font-size: 11.5px; color: rgba(255,255,255,.62); }
+  .nav-label { font-size: 11px; letter-spacing: 1.5px; color: rgba(255,255,255,.42); padding: 12px 12px 6px; }
+  #nav a {
+    display: flex; align-items: center; gap: 10px;
+    margin: 3px 0; padding: 10px 12px; border-radius: 10px;
+    color: rgba(255,255,255,.78); text-decoration: none; font-size: 13.5px;
+    transition: background .15s, color .15s; border-left: 3px solid transparent;
+  }
+  #nav a span { font-family: Consolas, monospace; font-size: 12px; color: var(--amber); flex: none; }
+  #nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+  #nav a.active { background: rgba(245,158,11,.18); color: #fff; border-left-color: var(--amber); font-weight: 600; }
+  .side-box {
+    margin: 20px 8px 0; padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.7;
+  }
+  .side-box b { color: rgba(255,255,255,.82); }
+  .side-box .side-stat { display: flex; justify-content: space-between; margin: 4px 0; }
+  .side-box .side-stat strong { color: #fcd34d; }
+  .btn-side-reset {
+    margin-top: 10px; width: 100%;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    color: rgba(255,255,255,.8); border-radius: 8px; padding: 7px 10px;
+    font-size: 11.5px; cursor: pointer; font-family: inherit;
+  }
+  .btn-side-reset:hover { background: rgba(255,255,255,.16); color: #fff; }
+
+  /* ---------- Layout ---------- */
+  #progress {
+    position: fixed; top: 0; left: 264px; right: 0; height: 3px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24); width: 0; z-index: 80;
+  }
+  main { margin-left: 264px; }
+  section { max-width: 1140px; margin: 0 auto; padding: 30px 36px; scroll-margin-top: 12px; }
+  .section-head { margin: 4px 0 20px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: 1.2px; color: var(--amber-deep);
+    background: var(--amber-soft); border: 1px solid #fde4b0; border-radius: 999px;
+    padding: 2px 12px; font-weight: 600; margin-bottom: 10px;
+  }
+  .section-head h3 {
+    margin: 0 0 8px; font-size: 26px; line-height: 1.35; color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-head h3 .num {
+    display: inline-flex; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--navy); color: #fff; align-items: center; justify-content: center;
+    font-size: 15px; font-family: Consolas, monospace; flex: none;
+  }
+  .section-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 860px; }
+  .hl { color: var(--red); font-weight: 700; }
+  .hl-blue { color: var(--blue); font-weight: 700; }
+  .hl-green { color: var(--green); font-weight: 700; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    margin-top: 30px; margin-bottom: 14px;
+    background:
+      radial-gradient(900px 320px at 95% -10%, rgba(245, 158, 11, .28), transparent 60%),
+      radial-gradient(600px 280px at -5% 110%, rgba(56, 189, 248, .16), transparent 60%),
+      linear-gradient(135deg, #0d2441 0%, #153c68 100%);
+    border-radius: 22px; color: #fff; padding: 0;
+    max-width: calc(1140px - 72px); margin-left: 36px; margin-right: 36px;
+  }
+  @media (min-width: 1212px) { .hero { margin-left: auto; margin-right: auto; } }
+  .hero-inner { padding: 36px 36px 30px; }
+  .hero .eyebrow { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.35); color: #fcd34d; }
+  .hero h2 { margin: 0 0 10px; font-size: 31px; line-height: 1.3; letter-spacing: .5px; }
+  .hero .lead { margin: 0; color: rgba(255,255,255,.84); font-size: 15px; max-width: 800px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 20px; }
+  .stat {
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px; padding: 9px 14px; min-width: 124px;
+  }
+  .stat b { display: block; font-size: 20px; line-height: 1.2; color: #fcd34d; }
+  .stat span { font-size: 12px; color: rgba(255,255,255,.72); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .btn-hero {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px; border-radius: 999px; text-decoration: none;
+    font-size: 14px; font-weight: 700; border: 1px solid transparent;
+    transition: transform .15s, filter .15s;
+  }
+  .btn-hero:hover { transform: translateY(-1px); }
+  .btn-hero.primary { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #3b2600; box-shadow: 0 4px 14px rgba(245,158,11,.35); }
+  .btn-hero.ghost { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; }
+  .exam-info {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 16px; padding: 18px 20px;
+  }
+  .exam-info h4 { margin: 0 0 10px; font-size: 15px; color: #fcd34d; display: flex; align-items: center; gap: 8px; }
+  .exam-info-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  .exam-info ul { margin: 0; padding-left: 18px; font-size: 13px; color: rgba(255,255,255,.86); line-height: 1.85; }
+  .exam-info li::marker { color: #fcd34d; }
+  .exam-info .big-rule {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .rule-pill {
+    background: rgba(245,158,11,.18); border: 1px solid rgba(245,158,11,.4);
+    border-radius: 9px; padding: 6px 10px; font-size: 12.5px; color: #fde9b8;
+  }
+  .rule-pill b { color: #fff; font-size: 14px; }
+
+  /* ---------- Generic cards / tables ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .table-wrap {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    overflow-x: auto; box-shadow: var(--shadow); margin: 12px 0 16px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #eef3f9; color: var(--navy); text-align: left; padding: 10px 14px; font-weight: 700; white-space: nowrap; }
+  td { padding: 9px 14px; border-top: 1px solid var(--line); vertical-align: top; color: #344355; }
+  tbody tr:nth-child(even) { background: #fbfcfe; }
+  td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .callout { margin: 9px 0; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.65; }
+  .callout.warn { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
+  .callout.tip { background: var(--green-soft); border: 1px solid #a7f3d0; color: #065f46; }
+  .callout.info { background: var(--blue-soft); border: 1px solid #bfdbfe; color: #1e40af; }
+
+  /* ---------- Knowledge accordion ---------- */
+  .chapter-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    margin-bottom: 12px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .chapter-head {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    padding: 15px 18px; border: none; background: #fff; cursor: pointer;
+    text-align: left; font-family: inherit; color: var(--ink);
+  }
+  .chapter-head:hover { background: #fbfcfe; }
+  .chapter-no {
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    background: var(--amber-soft); color: var(--amber-deep);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: Consolas, monospace; font-weight: 700; font-size: 14px;
+  }
+  .chapter-head h4 { margin: 0; font-size: 16px; color: var(--navy); flex: 1; line-height: 1.4; }
+  .chapter-head .ch-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .chapter-head .ch-caret { color: var(--amber-deep); font-size: 12px; transition: transform .2s; flex: none; }
+  .chapter-card.open .chapter-head .ch-caret { transform: rotate(180deg); }
+  .chapter-body { display: none; padding: 2px 20px 18px; border-top: 1px dashed var(--line); }
+  .chapter-card.open .chapter-body { display: block; }
+  .chapter-body h5 { margin: 16px 0 6px; font-size: 14.5px; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+  .chapter-body h5::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: var(--amber); display: inline-block; }
+  .chapter-body p { margin: 6px 0; font-size: 13.5px; color: #344355; }
+  .chapter-body ul, .chapter-body ol { margin: 6px 0 10px; padding-left: 20px; font-size: 13.5px; color: #344355; line-height: 1.8; }
+  .chapter-body li { margin: 3px 0; }
+  .chapter-body li::marker { color: var(--amber); }
+  .chapter-body .table-wrap { box-shadow: none; margin: 8px 0 12px; }
+  .chapter-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-chapter {
+    border: 1px solid #f5c26b; background: var(--amber-soft); color: var(--amber-deep);
+    padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-chapter:hover { background: #fff0cf; }
+
+  /* ---------- Numbers ---------- */
+  .num-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  .num-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 16px; box-shadow: var(--shadow); }
+  .num-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+  .num-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: #344355; line-height: 1.8; }
+  .num-card li::marker { color: var(--amber); }
+  .num-big { font-size: 22px; font-weight: 800; color: var(--amber-deep); font-family: Consolas, monospace; }
+  .num-card p { margin: 4px 0; font-size: 13px; color: #344355; }
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .mini-table th, .mini-table td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; }
+  .mini-table th { background: #f6f9fc; padding: 6px 8px; white-space: normal; }
+  .mini-table td:first-child { white-space: normal; }
+
+  /* ---------- Traps ---------- */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .principle {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .principle .p-ico { font-size: 19px; }
+  .principle h4 { margin: 4px 0 5px; font-size: 14.5px; color: var(--navy); }
+  .principle p { margin: 0; font-size: 12.5px; color: #3c4c5e; line-height: 1.7; }
+  .trap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trap-item {
+    background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px;
+    box-shadow: var(--shadow); display: flex; gap: 10px; align-items: flex-start;
+  }
+  .trap-num {
+    flex: none; width: 24px; height: 24px; border-radius: 7px; margin-top: 1px;
+    background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; font-family: Consolas, monospace;
+  }
+  .trap-item h4 { margin: 0 0 3px; font-size: 14px; color: var(--navy); }
+  .trap-item p { margin: 0; font-size: 12.5px; color: #3c4c5e; line-height: 1.72; }
+
+  /* ---------- Practice ---------- */
+  .practice-shell { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+  .mode-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
+  .mode-btn {
+    border: 1px solid var(--line); background: #f8fafc; color: #344355;
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .14s;
+  }
+  .mode-btn:hover { border-color: #f5c26b; background: var(--amber-soft); }
+  .mode-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .mode-btn em { font-style: normal; font-family: Consolas, monospace; font-size: 11.5px; opacity: .8; }
+  .global-progress { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .filter-bar select, .filter-bar input {
+    border: 1px solid var(--line); background: #fff; border-radius: 9px;
+    padding: 8px 10px; font-size: 12.5px; color: #263545; font-family: inherit; outline: none;
+    max-width: 280px;
+  }
+  .filter-bar select:focus, .filter-bar input:focus { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245,158,11,.15); }
+  .filter-bar input { flex: 1; min-width: 180px; }
+  .btn-ghost {
+    border: 1px solid var(--line); background: #fff; color: #4a5a6b;
+    border-radius: 9px; padding: 8px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  .btn-ghost:hover { border-color: #c8d3df; background: #f8fafc; }
+  .exam-bar {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    background: #fff7e6; border: 1px solid #f5d38f; border-radius: 11px;
+    padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: #7c3f00;
+  }
+  .exam-bar b { color: #7c3f00; font-family: Consolas, monospace; }
+  .exam-bar .grow { flex: 1; }
+  .practice-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+  .question-panel { min-width: 0; }
+  .question-card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 16px 18px; }
+  .q-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .q-index { font-size: 12px; font-family: Consolas, monospace; color: var(--muted); white-space: nowrap; }
+  .q-badge { background: #f1f5f9; color: #476074; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; }
+  .q-badge.type-single { background: var(--green-soft); color: var(--green); }
+  .q-badge.type-multi { background: #fef2f2; color: var(--red); }
+  .q-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-mini {
+    border: 1px solid var(--line); background: #fff; color: #3b4d60;
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .btn-mini:hover:not(:disabled) { border-color: #c8d3df; background: #f8fafc; }
+  .btn-mini:disabled { opacity: .45; cursor: not-allowed; }
+  .q-title { font-size: 16px; line-height: 1.7; color: var(--ink); font-weight: 600; margin: 6px 0 12px; }
+  .q-img { margin: 0 0 12px; }
+  .q-img img { max-width: 100%; max-height: 360px; border-radius: 10px; border: 1px solid var(--line); display: block; background: #f8fafc; }
+  .q-options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%;
+    border: 1px solid var(--line); background: #f8fafc; border-radius: 11px;
+    padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit;
+    font-size: 14px; line-height: 1.65; color: #263545; transition: all .13s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #f5c26b; background: var(--amber-soft); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-key {
+    flex: none; width: 24px; height: 24px; border-radius: 7px;
+    background: #eaf0f7; color: #3c536b; font-weight: 700; font-size: 12.5px;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .opt-text { flex: 1; min-width: 0; }
+  .opt-mark { flex: none; font-size: 14px; font-weight: 700; }
+  .opt-btn.selected { border-color: var(--navy); background: #eef4fc; }
+  .opt-btn.selected .opt-key { background: var(--navy); color: #fff; }
+  .opt-btn.correct { border-color: #34d399; background: #ecfdf5; color: #065f46; }
+  .opt-btn.correct .opt-key { background: #059669; color: #fff; }
+  .opt-btn.correct .opt-mark { color: #059669; }
+  .opt-btn.wrong { border-color: #f87171; background: #fef2f2; color: #991b1b; }
+  .opt-btn.wrong .opt-key { background: #dc2626; color: #fff; }
+  .opt-btn.wrong .opt-mark { color: #dc2626; }
+  .q-submit-row { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .btn-primary {
+    border: none; cursor: pointer; font-family: inherit;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #3b2600;
+    font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(245,158,11,.28);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .btn-submit-answer {
+    border: 1px solid var(--navy); background: var(--navy); color: #fff;
+    border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .q-submit-row .hint { font-size: 12px; color: var(--muted); }
+  .q-feedback { margin-top: 12px; padding: 10px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 600; }
+  .q-feedback.ok { background: var(--green-soft); border: 1px solid #a7f3d0; color: #065f46; }
+  .q-feedback.bad { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
+  .q-feedback.study { background: var(--blue-soft); border: 1px solid #bfdbfe; color: #1e40af; }
+  .q-explain {
+    margin-top: 10px; padding: 12px 14px; border-radius: 11px;
+    background: #f8fafc; border: 1px solid var(--line);
+    font-size: 13px; color: #344355; line-height: 1.75; white-space: pre-wrap;
+  }
+  .q-explain .exp-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--amber-deep); margin-bottom: 4px; letter-spacing: .5px; }
+  .q-footer { margin-top: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: #8b99a8; }
+  .empty-state { padding: 36px 20px; text-align: center; }
+  .empty-state .big { font-size: 32px; margin-bottom: 8px; }
+  .empty-state h4 { margin: 0 0 6px; font-size: 17px; color: var(--navy); }
+  .empty-state p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+  .practice-aside { display: flex; flex-direction: column; gap: 12px; }
+  .aside-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+  .aside-card h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--navy); }
+  .stat-line { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); padding: 4px 0; }
+  .stat-line b { color: var(--navy); font-family: Consolas, monospace; font-size: 14px; }
+  .aside-card p { margin: 4px 0; font-size: 11.5px; color: var(--muted); line-height: 1.65; }
+  .aside-card .btn-ghost { width: 100%; margin-top: 8px; }
+  .exam-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+  .exam-nav button {
+    border: 1px solid var(--line); background: #f8fafc; color: #476074;
+    border-radius: 6px; padding: 4px 0; font-size: 11px; font-family: Consolas, monospace;
+    cursor: pointer;
+  }
+  .exam-nav button.answered { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
+  .exam-nav button.current { outline: 2px solid var(--amber); outline-offset: 1px; }
+  .exam-nav button.correct { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+  .exam-nav button.wrong { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .exam-nav button.unanswered { background: #f1f5f9; color: #64748b; }
+  .exam-result {
+    margin-bottom: 12px; padding: 16px 18px; border-radius: 14px;
+    background: linear-gradient(135deg, #f8fafc, #eef4fc); border: 1px solid #d6e2f1;
+  }
+  .exam-result.pass { background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border-color: #a7f3d0; }
+  .exam-result.fail { background: linear-gradient(135deg, #fef2f2, #fff7ed); border-color: #fecaca; }
+  .exam-result .score-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .exam-result .score { font-size: 34px; font-weight: 800; font-family: Consolas, monospace; color: var(--navy); }
+  .exam-result.pass .score { color: var(--green); }
+  .exam-result.fail .score { color: var(--red); }
+  .exam-result .verdict { font-size: 15px; font-weight: 700; }
+  .exam-result p { margin: 3px 0; font-size: 12.5px; color: #4a5a6b; }
+  .exam-result .res-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  footer { max-width: 1140px; margin: 8px auto 0; padding: 18px 36px 34px; color: #8b99a8; font-size: 12px; line-height: 1.7; }
+  footer b { color: #61707f; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1040px) {
+    .sidebar { width: 226px; padding: 20px 12px; }
+    main { margin-left: 226px; }
+    #progress { left: 226px; }
+    section { padding: 24px 22px; }
+    .hero { margin-left: 22px; margin-right: 22px; }
+    .hero-inner { padding: 28px 24px 24px; }
+    .num-cards { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr 1fr; }
+    .exam-info-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 900px) {
+    .practice-grid { grid-template-columns: 1fr; }
+    .practice-aside { grid-template-columns: 1fr 1fr; display: grid; }
+  }
+  @media (max-width: 860px) {
+    .sidebar { position: relative; inset: auto; width: auto; height: auto; padding: 14px 16px 10px; }
+    .brand { padding-bottom: 10px; }
+    .brand p { display: none; }
+    #nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+    #nav a { flex: none; padding: 8px 11px; font-size: 12.5px; border-left: none; border-bottom: 2px solid transparent; margin: 0; }
+    #nav a.active { border-left: none; border-bottom-color: var(--amber); }
+    .side-box { display: none; }
+    main { margin-left: 0; }
+    #progress { left: 0; }
+    section { padding: 20px 16px; }
+    .hero { margin: 16px 16px 6px; }
+    .hero-inner { padding: 24px 20px 20px; }
+    .hero h2 { font-size: 24px; }
+    .trap-grid { grid-template-columns: 1fr; }
+    footer { padding: 14px 16px 28px; }
+  }
+  @media (max-width: 560px) {
+    .principles { grid-template-columns: 1fr; }
+    .practice-aside { grid-template-columns: 1fr; display: flex; }
+    .global-progress { width: 100%; margin-left: 0; }
+    .q-title { font-size: 15px; }
+    .section-head h3 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">📘</div>
+    <div>
+      <h1>科目三理论课堂</h1>
+      <p>东方时尚 C2 · 理论题库</p>
+    </div>
+  </div>
+  <div class="nav-label">课程目录</div>
+  <nav id="nav">
+    <a href="#overview" class="active"><span>00</span>考试总览</a>
+    <a href="#knowledge"><span>01</span>分章知识体系</a>
+    <a href="#numbers"><span>02</span>数字考点速查</a>
+    <a href="#traps"><span>03</span>易错点 &amp; 原则</a>
+    <a href="#practice"><span>04</span>题库练习</a>
+  </nav>
+  <div class="side-box">
+    <div><b>我的学习记录</b></div>
+    <div class="side-stat"><span>已练题目</span><strong id="sideDone">0</strong></div>
+    <div class="side-stat"><span>正确率</span><strong id="sideAcc">—</strong></div>
+    <div class="side-stat"><span>错题本</span><strong id="sideWrong">0</strong></div>
+    <button type="button" class="btn-side-reset" id="btnResetAll">清空学习记录</button>
+    <div style="margin-top:12px;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.45);">学习进度只保存在本机浏览器，不会上传。题库与图片来自东方时尚 APP「科目三理论」全真题库（1300 题）。</div>
+  </div>
+</aside>
+
+<main>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="overview" class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">东方时尚 APP · 科目三理论全真题库</div>
+      <h2>科目三理论知识课堂 · 互动刷题</h2>
+      <p class="lead">1300 道全真题按 <b>7 章 65 个考点</b> 整理，配 <b>536 张原题图片</b>。既能按章节学知识体系、查数字速查表，也能顺序练习、随机练习、背题模式、错题本和 50 题模拟考试。按 C2 自动挡学员视角整理。</p>
+      <div class="stats">
+        <div class="stat"><b>1300</b><span>全真题</span></div>
+        <div class="stat"><b>7</b><span>章节</span></div>
+        <div class="stat"><b>65</b><span>考点分类</span></div>
+        <div class="stat"><b>1090 / 210</b><span>单选 / 多选</span></div>
+        <div class="stat"><b>50 × 2</b><span>考试题量 × 分值</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-hero primary" href="#practice">▶ 开始刷题</a>
+        <a class="btn-hero ghost" href="#knowledge">📖 看分章知识体系</a>
+        <a class="btn-hero ghost" href="#numbers">🔢 数字考点速查</a>
+      </div>
+      <div class="exam-info">
+        <h4>🎓 考试与拿证信息（东方时尚 C2）</h4>
+        <div class="exam-info-grid">
+          <div>
+            <div class="big-rule">
+              <div class="rule-pill"><b>50 题</b> 每题 2 分</div>
+              <div class="rule-pill"><b>90 分</b> 合格</div>
+              <div class="rule-pill"><b>最多错 5 题</b></div>
+              <div class="rule-pill"><b>判断 / 单选 / 多选</b></div>
+            </div>
+            <ul>
+              <li>科目三安全文明驾驶常识（俗称「科目四」）：<b>50 题，每题 2 分，90 分合格（最多错 5 题）</b>。</li>
+              <li>首次考科四不需要预约，东方时尚学员带身份证（及科三成绩单）现场取号即可。</li>
+              <li>东方时尚理论考场一般 <b>周一至周四</b> 安排（周五、周六无理论考试；节假日以驾校通知为准）；上午场约 10:30 截止，下午一般 11:00 开始取号、13:30 开考。</li>
+              <li>上午通过科三外路，当天下午可考科四，通过当天拿证；下午通过外路则一般次日考科四。</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><b>科四当天拿证流程：</b>签字确认 → 12123 缴考试费及 10 元工本费 → 综合楼十三教室等领证（约 10 分钟～1.5 小时，可登记快递）。</li>
+              <li><b>答题总原则：</b>安全第一、文明礼让；遇到「减速、观察、让行、保持距离、提前打灯」多数是对的；「加速、抢行、急转、急刹、鸣喇叭催促」多数是错的。</li>
+              <li><b>多选题：</b>逐项判断是否「合法 + 安全 + 文明」，宁缺勿滥。</li>
+              <li>具体考试规则、考场安排以驾校 / 交管 12123 最新通知为准。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KNOWLEDGE ================= -->
+  <section id="knowledge">
+    <div class="section-head">
+      <div class="eyebrow">STEP 01 · 知识体系</div>
+      <h3><span class="num">01</span>分章知识体系（7 章）</h3>
+      <p>按题库 7 个章节整理核心规则、必背数字和易错点。点击章节标题展开；每章底部可以直接跳到该章刷题。</p>
+    </div>
+
+    <!-- 第一章 -->
+    <div class="chapter-card open" data-chapter="1">
+      <button type="button" class="chapter-head" aria-expanded="true">
+        <span class="chapter-no">01</span>
+        <h4>第一章 违法行为综合判断与案例分析</h4>
+        <span class="ch-count">30 题</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>案例题「找违法点」清单</h5>
+        <p>看到案例先扫这些关键词，逐一对应违法行为：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>关键词 / 情形</th><th>违法行为</th></tr></thead>
+            <tbody>
+              <tr><td>乘载人数 &gt; 核载人数</td><td>客车超员</td></tr>
+              <tr><td>实载吨数 &gt; 核载吨数、货箱载人</td><td>货车超载 / 违法载人</td></tr>
+              <tr><td>连续驾驶超过 4 小时未休息（案例写连续 6 小时、一直未休息等）</td><td>疲劳驾驶</td></tr>
+              <tr><td>血液酒精含量 ≥20mg/100ml</td><td>饮酒后驾驶（≥80 为醉酒驾驶）</td></tr>
+              <tr><td>超过限速标志 / 路段限速（弯道、泥泞、路口常为 30 或 40km/h）</td><td>超速行驶</td></tr>
+              <tr><td>持 A2 开大型客车等</td><td>驾驶与准驾车型不符的机动车</td></tr>
+              <tr><td>制动异常未处理、驾驶有隐患车辆</td><td>驾驶具有安全隐患的机动车</td></tr>
+              <tr><td>高速公路上停车下客</td><td>违法停车</td></tr>
+              <tr><td>事故车无法移动但未设置警示标志</td><td>未按规定设置警示（告）标志</td></tr>
+              <tr><td>正三轮载货摩托车载客、低速载货汽车违法载人</td><td>驾驶摩托车非法载客 / 违规载人</td></tr>
+              <tr><td>边开车边接打电话、未系安全带</td><td>妨碍安全驾驶 / 未系安全带</td></tr>
+              <tr><td>驾驶证被扣留期间驾车、未取得驾驶证</td><td>无证驾驶</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h5>必背数字与判定规则</h5>
+        <ul>
+          <li><b>速度：</b>高速公路最高 120km/h、最低 60km/h；其他机动车高速最高 100km/h；摩托车 80km/h。能见度小于 50m、冰雪泥泞路、铁路道口、急弯、窄路窄桥、掉头转弯下陡坡、牵引故障车等情形最高 <b>30km/h</b>。</li>
+          <li><b>核载：</b>中型客车核载最多 <b>19 人</b>；案例中「中型客车乘载 33 人」即超员。</li>
+          <li><b>酒驾 / 醉驾：</b>≥20mg/100ml 为饮酒驾驶，≥80mg/100ml 为醉酒驾驶。</li>
+          <li><b>疲劳驾驶：</b>连续驾驶不超过 <b>4 小时</b>，停车休息不少于 <b>20 分钟</b>。</li>
+          <li><b>记分：</b>一个记分周期 12 个月，累积达 12 分 → 扣留驾驶证 + 法律法规教育 + 重新考试。</li>
+          <li><b>保险不赔：</b>未取得驾驶资格或醉酒、被盗抢期间肇事、被保险人故意制造事故，保险公司不承担财产损失赔偿（抢救费用可在责任限额内垫付后追偿）。</li>
+        </ul>
+        <h5>事故现场处理（财产损失事故）</h5>
+        <ul>
+          <li>无人员伤亡、车辆可移动：确保安全下拍照或标划停车位置，将车移到不妨碍交通的地点，再协商或报警。</li>
+          <li>以下情形<b>保护现场并立即报警</b>：无号牌 / 无检验合格标志 / 无保险标志、无有效驾驶证、酒驾毒驾嫌疑、载运危险物品、碰撞建筑物或公共设施、对事实或成因有争议、不能自行移动车辆等。</li>
+          <li>交叉路口、铁路道口、急弯路、宽度不足 4 米的窄路、桥梁、陡坡、隧道以及距上述地点 <b>50 米以内</b>不得停车。</li>
+        </ul>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="1">刷本章题目（30 题） →</button></div>
+      </div>
+    </div>
+
+    <!-- 第二章 -->
+    <div class="chapter-card" data-chapter="2">
+      <button type="button" class="chapter-head" aria-expanded="false">
+        <span class="chapter-no">02</span>
+        <h4>第二章 安全行车常识</h4>
+        <span class="ch-count">497 题 · 题量最大</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>行车前检查与车辆维护</h5>
+        <ul>
+          <li><b>轮胎：</b>出车前检查轮胎的<b>紧固和气压</b>；胎压标识 = 轮胎在正常情况下的<b>最大充气压力值</b>；胎压过高或过低都容易爆胎；夏季不要「经常放气降低胎压」；及时清理花纹沟槽异物、更换裂纹或损伤轮胎。</li>
+          <li><b>机油：</b>停在平坦地方、<b>启动前</b>检查机油（不是怠速状态）。</li>
+          <li><b>刮水器：</b>尽量不在干燥状态下检查（干刮伤胶条 / 玻璃）。</li>
+          <li><b>制动系统：</b>检查制动踏板自由行程、制动液有无滴漏；正确使用制动防止热衰退。</li>
+          <li><b>新能源车：</b>出车前熟悉电源开关、挡位、驻车制动、辅助驾驶启停方法。</li>
+        </ul>
+        <h5>灯光使用规范（高频）</h5>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>场景</th><th>正确灯光</th></tr></thead>
+            <tbody>
+              <tr><td>夜间起步</td><td>先开启<b>近光灯</b>，确认安全再起步</td></tr>
+              <tr><td>有路灯 / 城市道路夜间行驶</td><td>使用近光灯，不得开远光灯</td></tr>
+              <tr><td>夜间会车</td><td>距对向来车 <b>150 米以外</b>改用近光灯</td></tr>
+              <tr><td>窄路、窄桥与非机动车会车</td><td>使用近光灯</td></tr>
+              <tr><td>夜间超车</td><td>提前开左转向灯，<b>交替变换远近光灯</b>（或鸣喇叭）</td></tr>
+              <tr><td>转弯 / 变道 / 靠边停车 / 驶离高速</td><td>提前开启相应转向灯（驶离高速提前开右转向灯）</td></tr>
+              <tr><td>雾天行驶</td><td><b>雾灯 + 危险报警闪光灯</b>（不得用远光灯）</td></tr>
+              <tr><td>夜间 / 低能见度（雾、雨、雪、沙尘、冰雹）</td><td>前照灯、示廓灯、后位灯（同向近距离跟车不得远光）</td></tr>
+              <tr><td>临时停车（夜间 / 雾 / 雪 / 雨天等）</td><td>危险报警闪光灯；夜间 / 雾 / 雪天还应开示廓灯、后位灯</td></tr>
+              <tr><td>事故、故障、牵引故障车、能见度极低</td><td>危险报警闪光灯</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b>记忆：</b>能见度低开雾灯，临时停车开双闪，会车 150 米改近光，雾天远光反帮倒忙。</div>
+        <h5>速度与车距</h5>
+        <ul>
+          <li><b>高速车道最低车速：</b>同向 2 车道：左侧最低 100km/h，右侧最低 60km/h；同向 3 条以上车道：最右侧 60、中间 90、最左侧 110km/h。</li>
+          <li><b>高速低能见度：</b>能见度 &lt;200m：≤60km/h、车距 ≥100m；&lt;100m：≤40km/h、车距 ≥50m + 双闪；&lt;50m：≤20km/h + 双闪，并从最近出口尽快驶离高速。</li>
+          <li><b>最高 30km/h 情形：</b>牵引故障车、进出非机动车道、通过铁路道口 / 急弯路 / 窄路窄桥、掉头转弯下陡坡、冰雪泥泞道路、能见度 50m 以内。</li>
+          <li>车速低于 90km/h、高于 110km/h 的车辆不可在最左侧车道行驶；驶离高速：提前开右转向灯 → 驶入减速车道 → 按限速标志降速。</li>
+          <li>城市居民小区常见限速 5km/h（以标志为准）。</li>
+        </ul>
+        <h5>跟车、会车、超车、掉头、停车</h5>
+        <ul>
+          <li><b>跟车：</b>保持安全距离；前车是出租车、贴实习标志、大货车、雾天 / 冰雪 / 雨天都要加大车距。</li>
+          <li><b>会车：</b>减速靠右，保持安全横向距离；有障碍路段<b>无障碍一方先行</b>；狭窄坡路<b>上坡一方先行</b>（下坡已到中途例外）；狭窄山路<b>不靠山体一方先行</b>。</li>
+          <li><b>超车：</b>提前开左转向灯、变换远近光灯或鸣喇叭，确认安全后从<b>前车左侧</b>超越；拉开安全距离后开右转向灯驶回；前车不减速不让道时<b>停止超车</b>；弯道、陡坡、隧道、铁路道口、人行横道、交叉路口不得超车。</li>
+          <li><b>倒车 / 掉头：</b>铁路道口、交叉路口、单行路、桥梁、急弯、陡坡、隧道内不得倒车；掉头不得妨碍正常行驶车辆和行人。</li>
+          <li><b>停车：</b>交叉路口、铁路道口、急弯路、宽度不足 4 米窄路、桥梁、陡坡、隧道及距上述地点 50m 以内不得停车；高速应急车道非紧急情况不得行驶或停车。</li>
+        </ul>
+        <h5>路口、行人与非机动车</h5>
+        <ul>
+          <li>通过人行横道减速，遇行人正在通过应停车让行；右转弯注意右侧盲区的直行自行车、行人。</li>
+          <li>遇执行紧急任务的警车、消防车、救护车、工程救险车应让行；遇校车停靠上下学生，同方向后车应停车等待。</li>
+          <li>雨天遇撑伞、穿雨衣的行人提前减速并轻鸣喇叭提醒，保持距离；经过积水路段减速慢行。</li>
+        </ul>
+        <h5>高速、隧道、山区、坡道、涉水</h5>
+        <ul>
+          <li><b>高速：</b>不得倒车、逆行、穿越中央隔离带掉头；错过出口继续行驶到下一出口；进入高速先加速再并入行车道。</li>
+          <li><b>隧道：</b>进隧道前开近光灯；不得超车、变道、掉头、停车；紧急停车带不得停车休息。</li>
+          <li><b>铁路道口：</b>一停、二看、三通过；漫水桥 / 漫水路先停车察看水情，确认安全后低挡匀速通过。</li>
+          <li><b>山区 / 坡道：</b>进入弯道前减速、鸣喇叭（夜间变换远近光）、靠右行驶；上坡提前减挡；下长坡利用低速挡发动机制动，不空挡滑行、不长时间连续踩刹车。</li>
+          <li><b>涉水：</b>低挡匀速一次性通过，中途不停车、不换挡、不急转向；涉水熄火后不得再次启动发动机。</li>
+        </ul>
+        <h5>新能源车与安全装备</h5>
+        <ul>
+          <li>新能源车扭矩大、加速快：起步缓踩加速踏板；行驶中噪音振动小，更易倦怠，应保持专注；停车下车前确认挡位处于 <b>P 挡</b>并关闭电源；辅助驾驶≠自动驾驶。</li>
+          <li><b>安全带：</b>保护生命安全、减轻受伤程度；碰撞时与安全气囊配合保护；儿童应使用安全座椅。</li>
+          <li><b>ABS：</b>紧急制动时<b>用力踏制动踏板</b>（一脚到底），制动时仍可转向；ABS 不一定缩短所有路面（冰雪、潮湿）制动距离；同时紧急制动 + 转向可能侧滑。</li>
+        </ul>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="2">刷本章题目（497 题） →</button></div>
+      </div>
+    </div>
+
+    <!-- 第三章 -->
+    <div class="chapter-card" data-chapter="3">
+      <button type="button" class="chapter-head" aria-expanded="false">
+        <span class="chapter-no">03</span>
+        <h4>第三章 常见交通标志、标线和交通手势识别</h4>
+        <span class="ch-count">195 题</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>标志分类速记</h5>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类别</th><th>颜色 / 外形</th><th>作用</th><th>典型例子</th></tr></thead>
+            <tbody>
+              <tr><td>警告标志</td><td>黄底、黑边、黑图案，三角形</td><td>警告前方危险</td><td>急弯、连续弯路、陡坡、注意行人/儿童、施工、易滑、隧道、铁路道口、傍山险路、漫水桥</td></tr>
+              <tr><td>禁令标志</td><td>白底、红圈、红斜杠（部分红底），圆形为主</td><td>禁止 / 限制</td><td>禁止通行、禁止驶入、禁止超车、禁止鸣喇叭、限速（红圈数字）、限高/限宽/限重、停车让行（八角形「停」）</td></tr>
+              <tr><td>指示标志</td><td>蓝底、白图案，圆形 / 矩形</td><td>指示必须遵守</td><td>直行、向左/右转弯、环岛行驶、机动车道、非机动车道、人行横道、最低限速（蓝底白字圆）</td></tr>
+              <tr><td>指路标志</td><td>蓝底 / 绿底、白字白图案；高速多为绿底</td><td>提供方向、地点信息</td><td>地名、路线编号、出口预告、服务区</td></tr>
+              <tr><td>辅助标志</td><td>白底黑字矩形</td><td>补充说明</td><td>时间、车种、距离范围</td></tr>
+              <tr><td>旅游区标志</td><td>棕底白图案</td><td>旅游景点方向</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h5>易混辨别</h5>
+        <ul>
+          <li><b>红圈数字</b> = 最高限速（禁止超过）；<b>蓝底白字数字</b> = 最低限速（不得低于）；解除限速 = 白底黑字 + 黑斜线。</li>
+          <li>路面<b>黄色数字</b> = 最高限速；<b>白色数字</b> = 最低限速。</li>
+          <li><b>倒三角「让」</b> = 减速让行；<b>八角形「停」</b> = 停车让行。</li>
+          <li>限速标志与车道行驶速度规定不一致时，按<b>限速标志</b>。</li>
+        </ul>
+        <h5>标线</h5>
+        <ul>
+          <li><b>白色虚线</b>：可越线变道 / 超车；<b>白色实线</b>：禁止越线、禁止变道；白色双实线禁止越线。</li>
+          <li><b>黄色虚线</b>：分隔对向车流，可越线超车 / 掉头（安全且允许时）；<b>黄色实线</b>：禁止越线；<b>双黄实线</b>：严格禁止越线（跨双黄实线掉头属违法）。</li>
+          <li><b>黄色虚实线</b>：虚线一侧可越线，实线一侧禁止越线。</li>
+          <li><b>导流线</b>：不得压线、越线行驶或停车；<b>网状线</b>：禁止停车；<b>停止线</b>：停车等候不得越线；<b>人行横道线</b>：减速让行，不得停车。</li>
+          <li>不按导向车道行驶、压导流线属违法；公交专用道、应急车道按标志标线规定使用。</li>
+        </ul>
+        <h5>交通警察手势（8 种）</h5>
+        <ol>
+          <li>停止信号；2. 直行信号；3. 左转弯信号；4. 左转弯待转信号；5. 右转弯信号；6. 变道信号；7. 减速慢行信号；8. 示意车辆靠边停车信号。</li>
+        </ol>
+        <p>记忆方法：看图时以交警<b>面朝 / 手势指向</b>为准；手掌向前多为停止；手臂平伸 / 摆动对应直行、转弯、变道；手向下压为减速慢行。</p>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="3">刷本章题目（195 题） →</button></div>
+      </div>
+    </div>
+
+    <!-- 第四章 -->
+    <div class="chapter-card" data-chapter="4">
+      <button type="button" class="chapter-head" aria-expanded="false">
+        <span class="chapter-no">04</span>
+        <h4>第四章 驾驶职业道德和文明驾驶常识</h4>
+        <span class="ch-count">140 题</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>核心理念</h5>
+        <p><b>安全驾驶、文明礼让、遵章守法、爱护生命。</b>遇行人、非机动车、校车、特种车辆主动礼让；不强超抢会、不开斗气车、不路怒、不抢行加塞；保持良好心态和卫生习惯（不疲劳、不酒后、不分心）。</p>
+        <h5>重点行为规范</h5>
+        <ul>
+          <li><b>礼让：</b>斑马线礼让行人；遇救护车、消防车、警车、工程救险车执行紧急任务时让行；遇校车停靠上下学生停车等待；遇盲人、老人、儿童、行动不便者减速让行；雨天经过积水路段减速防溅；夜间会车关远光。</li>
+          <li><b>不文明 / 违法驾驶行为判断：</b>变更车道不开启转向灯；开车接打手持电话、看手机；长时间将手臂搭在车窗上；长时间手抓变速杆；向车外抛物；占用应急车道、公交专用道；乱鸣喇叭催促；频繁变道加塞；超速、强行超车；堵车时占用对向车道等。</li>
+          <li><b>雨天 / 夜间 / 小区 / 学校：</b>减速慢行、轻按喇叭（轻提示而非长鸣）、不抢行、不溅水；小区按限速标志行驶（常见 5km/h）。</li>
+          <li><b>事故后：</b>立即停车、保护现场、开启危险报警闪光灯、设置警告标志、抢救伤员、报警；不逃逸、不破坏现场；轻微事故快处快撤。</li>
+          <li><b>文明细节：</b>起步 / 转向 / 变道提前打灯；礼让行人和非机动车；不占用盲道 / 应急车道；保持车距不跟车过近；遇拥堵依次排队不加塞。</li>
+        </ul>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="4">刷本章题目（140 题） →</button></div>
+      </div>
+    </div>
+
+    <!-- 第五章 -->
+    <div class="chapter-card" data-chapter="5">
+      <button type="button" class="chapter-head" aria-expanded="false">
+        <span class="chapter-no">05</span>
+        <h4>第五章 恶劣气候和复杂道路条件下驾驶常识</h4>
+        <span class="ch-count">258 题</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>雨天</h5>
+        <ul>
+          <li>视线不清、路面湿滑、附着力低；<b>刚下雨时路面最滑</b>（雨水与灰尘形成「润滑层」）。</li>
+          <li>减速慢行、加大跟车距离、避免紧急制动和急转向；开启刮水器 / 近光灯 / 示廓灯 / 后位灯；通过积水低速匀速，不中途停车 / 换挡；暴雨能见度过低时选择安全地点停车。</li>
+          <li><b>水滑现象</b>（高速雨天）：轮胎与路面间形成水膜，方向失控 / 发飘；处置：<b>缓抬加速踏板减速</b>，不急刹、不急转。</li>
+        </ul>
+        <h5>雾天</h5>
+        <ul>
+          <li>影响最大的是<b>视线</b>；开<b>雾灯和危险报警闪光灯</b>、近光、示廓灯、前后位灯；<b>不得开远光</b>；低速、大间距；多鸣喇叭提示，听到对向鸣喇叭应回应；不超车、少变道。</li>
+          <li>浓雾 / 特大雾能见度过低时，开启危险报警闪光灯和雾灯，选择安全地点停车。</li>
+          <li>高速遇雾按能见度限速表行驶；事故 / 故障停车：开双闪和雾灯，警告标志设 150 米以外，人员撤到护栏外。</li>
+        </ul>
+        <h5>冰雪路面</h5>
+        <ul>
+          <li>附着力低、<b>制动距离延长</b>、易侧滑；起步、加速、制动、转向都要柔和；用低速挡 / 发动机制动减速；不急刹、不急转；加大车距。</li>
+          <li>冰雪山路遇前车正在爬坡：<b>等前车通过后再爬坡</b>；冰雪泥泞路最高车速 30km/h。</li>
+        </ul>
+        <h5>大风、沙尘</h5>
+        <ul>
+          <li>双手稳握方向盘、减速慢行；关紧车窗；注意横风、行人、非机动车和被风吹起的杂物；大风沙尘天开雾灯 / 危险报警闪光灯。</li>
+          <li>感觉车辆横向偏移 / 方向盘难控制：<b>收油减速、握稳方向盘</b>，不要急转方向、不要紧急制动。</li>
+          <li>真题易错：大风天行车注意「避免制动、注意横向移动、关紧车窗、<b>禁止超车</b>」——「尽量减少超车」是错的。</li>
+        </ul>
+        <h5>泥泞、涉水</h5>
+        <ul>
+          <li>泥泞路：低速匀速<b>一次性通过</b>；驱动轮打滑时在驱动轮下铺垫砂石；后轮侧滑向侧滑方向打方向，前轮侧滑向相反方向。</li>
+          <li>涉水：先观察水深，低挡匀速通过，中途不停车、不换挡、不急打方向；熄火后不再次启动。</li>
+        </ul>
+        <h5>夜间</h5>
+        <ul>
+          <li>起步先开近光；无路灯 / 照明不良开前照灯、示廓灯、后位灯；城市有路灯不得远光；会车 150m 外改近光；窄路窄桥与非机动车会车用近光。</li>
+          <li>遇对向不关远光：交替变换远近光提示，视线右移避免直视，减速靠右或停车；夜间超车交替使用远近光。</li>
+          <li>夜间临时停车：危险报警闪光灯、示廓灯、后位灯。夜间照明不好路段开危险报警闪光灯「以便注意」是错的。</li>
+        </ul>
+        <h5>高速公路、山区、隧道、桥梁、铁路道口</h5>
+        <ul>
+          <li><b>高速：</b>保持安全车距和规定车速；不随意停车、不占用应急车道；错过出口继续前行；故障 / 事故：开双闪，车后 <b>150 米以外</b>设警告标志，人员迅速转移到右侧路肩 / 应急车道 / 护栏外，报警；不得在车内或行车道等待、不得在行车道抢修。</li>
+          <li><b>山区弯道：</b>减速、鸣喇叭、靠右行驶；不占用对向车道；注意对向来车、落石、盲区行人 / 自行车。</li>
+          <li><b>上坡 / 下长坡：</b>上坡提前减挡保持动力；下长坡用低速挡发动机制动，不空挡滑行、不长时间脚刹；制动失效可冲避险车道 / 擦撞山坡、路旁岩石树木。</li>
+          <li><b>隧道：</b>进隧道前开近光，隧道内按限速、保持车距，不超车 / 变道 / 掉头 / 停车 / 停车休息。</li>
+          <li><b>桥梁窄桥：</b>减速、不超车；铁路道口一停二看三通过；漫水桥 / 涵洞 / 积水路段先观察，确认安全后匀速通过。</li>
+        </ul>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="5">刷本章题目（258 题） →</button></div>
+      </div>
+    </div>
+
+    <!-- 第六章 -->
+    <div class="chapter-card" data-chapter="6">
+      <button type="button" class="chapter-head" aria-expanded="false">
+        <span class="chapter-no">06</span>
+        <h4>第六章 紧急情况下避险常识</h4>
+        <span class="ch-count">135 题 · 易错高性价比</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>轮胎爆裂</h5>
+        <ul>
+          <li><b>处置顺序：</b>双手紧握转向盘、尽力控制直线行驶 → 松抬加速踏板 / 抢挂低速挡，利用发动机制动减速 → 轻踏制动踏板缓慢减速 → 平稳靠边停车、开危险报警闪光灯、设警告标志。</li>
+          <li><b>高速爆胎：</b>牢牢握住方向盘保持直行、立即松开加速踏板、轻踩制动踏板；<b>不得紧急制动</b>（易侧翻 / 甩尾）。</li>
+          <li>前轮爆胎：控制方向后抢挂低速挡减速；后轮爆胎：控制行驶方向并慢慢减速；不得急打方向。</li>
+          <li>预防：定期检查轮胎、清理沟槽异物、更换裂纹 / 损伤轮胎、保持标准胎压；「降低胎压」不能防爆胎。</li>
+        </ul>
+        <h5>制动失效</h5>
+        <ul>
+          <li>先控制方向，再设法控制车速；开危险报警闪光灯；抢挂低速挡、使用驻车制动器减速；可连续踩踏、放松制动踏板（点刹）。</li>
+          <li>下坡制动失效：优先冲入<b>避险车道</b>；无避险车道时用车身侧面擦撞山坡 / 路旁岩石树木减速；抢挂低速挡可越一级减挡，不可越两级；停车后拉紧驻车制动。</li>
+        </ul>
+        <h5>转向失控</h5>
+        <ul>
+          <li>开启危险报警闪光灯、减速停车；抢挂低速挡；合理使用行车制动和驻车制动，<b>避免紧急制动</b>（高速紧急制动易翻车）。</li>
+          <li>偏离直线方向时：连续踩踏、放松制动踏板减速；<b>只有事故已不可避免时</b>才采取紧急制动。</li>
+        </ul>
+        <h5>发动机突然熄火</h5>
+        <ul>
+          <li>缓慢减速停车（利用惯性），开启危险报警闪光灯，移到不妨碍交通处，车后 50 米外放置警告标志，检查原因 / 等待救援；不可采取紧急制动。</li>
+        </ul>
+        <h5>侧滑</h5>
+        <ul>
+          <li>原因：路面湿滑、车速过快转弯、急制动 / 急转向、制动不当等。</li>
+          <li>处置：<b>后轮侧滑 → 向侧滑一侧缓转方向；前轮侧滑 → 向相反方向转动</b>；不急刹、不急转，配合发动机制动减速。</li>
+        </ul>
+        <h5>车辆落水</h5>
+        <ul>
+          <li>保持冷静，尽快解开安全带；趁水未淹没车窗、车门能打开时迅速开车门 / 降车窗逃生。</li>
+          <li>若车门打不开：破窗或等车内水位上升、内外水压接近时开门逃生；不要贪恋财物，逃出后浮出水面呼救。</li>
+        </ul>
+        <h5>车辆起火 / 自燃</h5>
+        <ul>
+          <li>行驶中发现异味、冒烟、起火：立即靠边停车、熄火、尽可能断开电源、疏散人员；火势初期用灭火器扑救；火势较大无法控制时远离车辆并拨打 119。</li>
+          <li>油料运输车起火冒烟：不要贸然施救，立即停车、远离、报警；救火时不要穿化纤衣物。</li>
+          <li><b>新能源电池起火：</b>初期使用专用灭火器；立即断电、远离、报警并告知车辆及电池类型；电池不再有明火不代表完全熄灭（需持续冷却，防复燃）；出现焦糊味 / 烟雾立即安全停车、撤离报修。</li>
+        </ul>
+        <h5>碰撞与事故现场 / ABS</h5>
+        <ul>
+          <li>碰撞不可避免时：紧握转向盘、身体后靠 / 收下颌；安全带、头枕、安全气囊配合保护。</li>
+          <li>事故后：开双闪、设警告标志（普通道路 50-100m，高速 150m 外）、人员转移到护栏外 / 安全地带、报警（122/110）、检查燃油泄漏和电池损坏、救助伤员、不逃逸。</li>
+          <li><b>ABS：</b>紧急制动用力踏制动踏板（一脚到底），可保持方向控制；不能保证所有路面制动距离缩短；紧急制动 + 转向可能侧滑。</li>
+        </ul>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="6">刷本章题目（135 题） →</button></div>
+      </div>
+    </div>
+
+    <!-- 第七章 -->
+    <div class="chapter-card" data-chapter="7">
+      <button type="button" class="chapter-head" aria-expanded="false">
+        <span class="chapter-no">07</span>
+        <h4>第七章 交通事故救护及危化品处置常识</h4>
+        <span class="ch-count">45 题 · 必拿分</span>
+        <span class="ch-caret">▼</span>
+      </button>
+      <div class="chapter-body">
+        <h5>现场救护原则</h5>
+        <ul>
+          <li><b>先救命，后治伤；</b>先重后轻；<b>先止血、后包扎、再固定、最后搬运</b>。</li>
+          <li>避免二次伤害；争取时间；确保救护者自身安全（先设警示、断电、熄火、排除危险）。</li>
+          <li>先检查伤员意识、呼吸、脉搏；昏迷失去知觉的伤员抢救前<b>先检查呼吸</b>；不要使劲掐人中 / 连续拍打面部 / 随意搬动。</li>
+        </ul>
+        <h5>止血与包扎</h5>
+        <ul>
+          <li>动脉出血：指压止血法压迫<b>近心端动脉</b>；较大动脉出血可用止血带（记录时间并定时放松）；小动静脉出血可加压包扎。</li>
+          <li>包扎材料：毛巾、手帕、床单、长筒尼龙袜等可替代绷带；<b>不能用麻绳、细绳</b>。</li>
+          <li>骨折处出血：<b>先止血、消毒、包扎，再固定</b>（「先固定后止血包扎」是错的）。</li>
+          <li>烧伤水泡：可用干净塑料袋或保鲜膜覆盖保护；不要涂药膏 / 刺破水泡；烧伤口渴可喝少量<b>淡盐水</b>，不能只喝白开水；全身燃烧伤员向身上喷冷水灭火。</li>
+          <li>异物插入体内：不要拔出，固定异物后送医；断肢 / 断指用干净布包好低温保存随伤员送医。</li>
+        </ul>
+        <h5>骨折与搬运</h5>
+        <ul>
+          <li><b>脊柱骨折：</b>必须保持脊柱固定，用<b>硬担架</b>平托搬运；不能用软担架，不能扶持伤员走动；颈椎伤需颈托固定。</li>
+          <li>四肢骨折：先止血包扎，再夹板 / 健肢固定后搬运；不随意复位。</li>
+          <li>搬运昏迷 / 重伤员保持呼吸道通畅，注意头颈部保护。</li>
+        </ul>
+        <h5>心肺复苏（成人）</h5>
+        <ul>
+          <li>胸外按压频率 <b>100～120 次/分</b>；按压深度 <b>5～6 厘米</b>；按压与人工呼吸比例 <b>30:2</b>。</li>
+          <li>按压部位：两乳头连线中点（胸骨中下段）；按压时双臂垂直、用上身力量；每次按压后让胸廓充分回弹。</li>
+          <li>开放气道（仰头抬颏法），口对口人工呼吸时捏住鼻翼；持续至伤员恢复呼吸或急救人员到达。</li>
+          <li>昏迷伤员：先检查呼吸和脉搏；无呼吸 / 无脉搏立即呼叫 120 并开始心肺复苏。</li>
+        </ul>
+        <h5>中毒与危化品 / 急救电话</h5>
+        <ul>
+          <li>有害气体中毒：第一时间将伤员转移到<b>新鲜空气处</b>、脱离危险环境；松解衣领、保暖、送医。</li>
+          <li>危化品泄漏 / 火灾：远离现场、上风向撤离、报警；不要贸然施救；腐蚀品着火不能用水柱直接喷射扑救。</li>
+          <li>急救电话：<b>120 急救、119 火警、122 交通事故报警、110 报警</b>。</li>
+          <li>现场流程：停车 → 拉手刹 / 熄火 → 开危险报警闪光灯 → 设警告标志 → 检查伤情 → 先救命后治伤 → 拨打急救 / 报警 → 保护现场 → 配合救援。</li>
+        </ul>
+        <div class="chapter-actions"><button type="button" class="btn-chapter" data-practice-chapter="7">刷本章题目（45 题） →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NUMBERS ================= -->
+  <section id="numbers">
+    <div class="section-head">
+      <div class="eyebrow">STEP 02 · 数字速查</div>
+      <h3><span class="num">02</span>数字类考点速查表</h3>
+      <p>数字题是科目三理论的高频考点，集中背、反复默写最划算。</p>
+    </div>
+
+    <div class="num-cards">
+      <div class="num-card">
+        <h4>🌫️ 高速低能见度三档</h4>
+        <table class="mini-table">
+          <thead><tr><th>能见度</th><th>限速</th><th>车距 / 动作</th></tr></thead>
+          <tbody>
+            <tr><td>&lt; 200m</td><td>≤ 60km/h</td><td>车距 ≥ 100m</td></tr>
+            <tr><td>&lt; 100m</td><td>≤ 40km/h</td><td>车距 ≥ 50m + 双闪</td></tr>
+            <tr><td>&lt; 50m</td><td>≤ 20km/h</td><td>双闪 + 最近出口驶离</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="num-card">
+        <h4>🐢 最高 30km/h 的情形</h4>
+        <p>能见度 50m 以内、冰雪泥泞路、铁路道口、急弯路、窄路窄桥、掉头、转弯、下陡坡、进出非机动车道、牵引故障车。</p>
+        <div class="callout warn" style="margin:6px 0 0;">口诀：<b>视线差、路湿滑、过口弯窄桥、掉头转弯下陡坡</b> → 30。</div>
+      </div>
+      <div class="num-card">
+        <h4>💯 心肺复苏 / 报警电话</h4>
+        <p><span class="num-big">100–120</span> 次/分 · 按压深度 <b>5–6cm</b></p>
+        <p>按压 : 通气 = <b>30 : 2</b></p>
+        <p style="margin-top:6px;">122 交通事故 · 119 火警 · 120 急救 · 110 报警</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类别</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td>高速公路速度</td><td>最高 120km/h，最低 60km/h；其他机动车最高 100km/h，摩托车 80km/h</td></tr>
+          <tr><td>高速公路车道最低速度</td><td>同向 2 车道：左 100 / 右 60；同向 3+ 车道：最左 110、中间 90、最右 60</td></tr>
+          <tr><td>高速能见度限速</td><td>&lt;200m：60km/h、车距 100m；&lt;100m：40km/h、车距 50m + 双闪；&lt;50m：20km/h + 从最近出口驶离</td></tr>
+          <tr><td>普通道路 / 特殊情形最高 30km/h</td><td>能见度&lt;50m、冰雪泥泞路、铁路道口、急弯、窄路窄桥、掉头、转弯、下陡坡、进出非机动车道、牵引故障车</td></tr>
+          <tr><td>夜间会车</td><td>距对向来车 150m 以外改用近光</td></tr>
+          <tr><td>警告标志距离</td><td>普通道路 50–100m；高速公路 150m 以外</td></tr>
+          <tr><td>禁停区域</td><td>交叉路口、铁路道口、急弯路、宽度不足 4m 窄路、桥梁、陡坡、隧道及 50m 以内</td></tr>
+          <tr><td>疲劳驾驶</td><td>连续驾驶 ≤4 小时；停车休息 ≥20 分钟</td></tr>
+          <tr><td>酒驾 / 醉驾</td><td>20mg/100ml ≤ 酒驾 &lt;80；≥80 为醉驾</td></tr>
+          <tr><td>心肺复苏</td><td>按压频率 100–120 次/分，深度 5–6cm，按压:通气 30:2</td></tr>
+          <tr><td>警告 / 急救电话</td><td>122 交通事故、119 火警、120 急救、110 报警</td></tr>
+          <tr><td>小区常见限速</td><td>5km/h（按标志）</td></tr>
+          <tr><td>减速车道 / 匝道</td><td>按限速标志（图示常见 40km/h）</td></tr>
+          <tr><td>中型客车核载</td><td>≤19 人</td></tr>
+          <tr><td>记分周期</td><td>12 个月；累积达 12 分扣证 + 学习 + 重考</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= TRAPS ================= -->
+  <section id="traps">
+    <div class="section-head">
+      <div class="eyebrow">STEP 03 · 易错点与答题原则</div>
+      <h3><span class="num">03</span>通用答题原则 + 易错点陷阱</h3>
+      <p>刷题时先掌握答题原则，再专门攻克易错点，效率最高。</p>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="p-ico">🛡️</div>
+        <h4>安全第一、文明礼让</h4>
+        <p>「减速、观察、让行、保持距离、提前打灯」多为正确；「加速、抢行、急转、急刹、鸣喇叭催促」多为错误。</p>
+      </div>
+      <div class="principle">
+        <div class="p-ico">⚠️</div>
+        <h4>警惕绝对化表述</h4>
+        <p>「必须、只要……就可以、立即、迅速、任何、只能」常设在错误选项里；但「必须报警 / 立即远离」等安全类表述也可能是对的。</p>
+      </div>
+      <div class="principle">
+        <div class="p-ico">🔍</div>
+        <h4>看清反向提问</h4>
+        <p>问「错误的是 / 不正确的是 / 危险的 / 主要违法行为」时，别选成正确做法。</p>
+      </div>
+      <div class="principle">
+        <div class="p-ico">☑️</div>
+        <h4>多选题宁缺勿滥</h4>
+        <p>逐项判断是否「合法 + 安全 + 文明」；明显加速、占道、鸣喇叭催促前车让路的一般不选。</p>
+      </div>
+    </div>
+
+    <div class="trap-grid">
+      <div class="trap-item"><span class="trap-num">1</span><div><h4>反问题</h4><p>题干问「错误的是 / 不正确的是 / 危险的做法」，不要选成正确做法。如「雾天开远光提高能见度」是错；「大雾天沿行车道到车后放警示标志」是危险做法。</p></div></div>
+      <div class="trap-item"><span class="trap-num">2</span><div><h4>雾天 / 低能见度</h4><p>雾天开<b>雾灯 + 危险报警闪光灯</b>，不能开远光；高速能见度&lt;50m：限速 20 且<b>必须从最近出口驶离</b>（「只要不超 20 就可以不驶离」是错的）；临时停车：双闪 + 示廓灯 + 后位灯。</p></div></div>
+      <div class="trap-item"><span class="trap-num">3</span><div><h4>爆胎</h4><p>核心是「握紧方向保持直线 → 松油门 / 抢挂低速挡 → 轻踏制动 / 缓慢减速」；任何「立即紧急制动 / 急打方向」都错。轻踏制动是为了避免侧翻。</p></div></div>
+      <div class="trap-item"><span class="trap-num">4</span><div><h4>急救顺序</h4><p>骨折出血是「先止血消毒包扎，再固定」；脊柱骨折用硬担架不能用软担架；烧伤口渴喝淡盐水不是只喝白开水；全身燃烧喷冷水；止血包扎不能用麻绳 / 细绳。</p></div></div>
+      <div class="trap-item"><span class="trap-num">5</span><div><h4>制动 / 转向失控</h4><p>转向失控高速紧急制动易翻车；只有「事故已不可避免」才紧急制动；制动失效先控方向，抢挂低速挡 + 驻车制动 / 点刹，下坡优先避险车道；可越一级减挡但不可越两级。</p></div></div>
+      <div class="trap-item"><span class="trap-num">6</span><div><h4>轮胎</h4><p>胎压过高过低都易爆胎，夏季不要放气降压；胎压标识是正常情况最大充气压力值；避免爆胎的错误做法是「降低胎压」。</p></div></div>
+      <div class="trap-item"><span class="trap-num">7</span><div><h4>超车 / 会车 / 让行</h4><p>超车从前车<b>左侧</b>；超车后拉开安全距离再开右转向灯驶回；前车不让道→停止超车；狭窄坡路上坡先行（下坡已到中途例外）；狭窄山路不靠山体一方先行；有障碍路段无障碍一方先行。</p></div></div>
+      <div class="trap-item"><span class="trap-num">8</span><div><h4>标志标线</h4><p>红圈=最高限速，蓝底=最低限速；路面黄色=最高限速，白色=最低限速；双黄实线不能跨线掉头；导流线不能压线 / 停车；「限速标志与车道规定不一致按车道」是错的。</p></div></div>
+      <div class="trap-item"><span class="trap-num">9</span><div><h4>案例题</h4><p>看清「核载」和「乘载」；中型客车核载≤19 人；弯道 / 泥泞限速常见 30km/h；A2 不能开大型客车；连续驾驶 6 小时 / 一直未休息=疲劳；血液酒精 26mg/100ml=酒后；正三轮载货摩托车载人=非法载客。</p></div></div>
+      <div class="trap-item"><span class="trap-num">10</span><div><h4>新能源车</h4><p>起步缓踩加速踏板；电池起火初期专用灭火器、断电、远离报警；焦糊味 / 烟雾立即安全停车撤离报修；停车下车前 P 挡断电；有明火熄灭不代表电池火完全熄灭。</p></div></div>
+      <div class="trap-item"><span class="trap-num">11</span><div><h4>文字陷阱</h4><p>「只要 / 必须 / 可以」等绝对化；「迅速」+危险动作（迅速向左变道、迅速抢修、迅速紧急制动）；「加速通过 / 鸣喇叭提醒前车提速」多为错。</p></div></div>
+      <div class="trap-item"><span class="trap-num">12</span><div><h4>大风天真题</h4><p>大风天行车注意「避免制动、注意横向移动、关紧车窗、<b>禁止超车</b>」——「尽量减少超车」是错的；横风偏移时「急转方向」错，应收油、握稳方向减速。</p></div></div>
+    </div>
+
+    <div class="callout info" style="margin-top:14px;padding:12px 15px;font-size:13px;">
+      <b>考前复习建议：</b>先把 1300 题按顺序过一遍（可用背题模式）；第二章题量最大，优先攻克；第六章、第七章题少但易错、性价比高；集中默写高速能见度限速表、警告标志距离、夜间会车 150m、30km/h 情形、CPR 数字、酒驾数值；最后用模拟考试稳定在 90 分以上（错 ≤5 题）再上考场。
+    </div>
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section id="practice">
+    <div class="section-head">
+      <div class="eyebrow">STEP 04 · 题库练习</div>
+      <h3><span class="num">04</span>1300 题互动练习</h3>
+      <p>支持顺序练习、随机练习、背题模式、错题本和 50 题模拟考试。单选点击选项自动判卷，多选选好后点「提交答案」；学习记录自动保存在本机浏览器。</p>
+    </div>
+
+    <div class="practice-shell" id="practiceShell">
+      <div class="mode-bar">
+        <button type="button" class="mode-btn active" data-mode="seq">顺序练习</button>
+        <button type="button" class="mode-btn" data-mode="random">随机练习</button>
+        <button type="button" class="mode-btn" data-mode="study">背题模式</button>
+        <button type="button" class="mode-btn" data-mode="exam">模拟考试 50 题</button>
+        <button type="button" class="mode-btn" data-mode="wrong">错题本 <em id="wrongCount">0</em></button>
+        <span class="global-progress" id="globalProgress">已练 0 / 1300 题</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <select id="fChapter" aria-label="按章节筛选"></select>
+        <select id="fTopic" aria-label="按考点筛选"></select>
+        <select id="fType" aria-label="按题型筛选">
+          <option value="-1">全部题型</option>
+          <option value="0">单选题</option>
+          <option value="1">多选题</option>
+        </select>
+        <input id="fSearch" type="search" placeholder="搜索题干 / 解析关键词…" autocomplete="off">
+        <button type="button" class="btn-ghost" id="btnResetFilter">重置筛选</button>
+      </div>
+
+      <div class="exam-bar" id="examBar" hidden>
+        <span>📝 模拟考试：<b>50</b> 题 × 2 分 · 90 分合格（最多错 5 题）</span>
+        <span>用时 <b id="examTime">00:00</b></span>
+        <span>已答 <b id="examAnswered">0</b> / 50</span>
+        <span class="grow"></span>
+        <button type="button" class="btn-primary" id="btnSubmitExamTop">交卷</button>
+      </div>
+
+      <div class="exam-result" id="examResult" hidden></div>
+
+      <div class="practice-grid">
+        <div class="question-panel">
+          <div class="question-card" id="questionCard">
+            <div class="q-top">
+              <div class="q-tags">
+                <span class="q-index" id="qIndex">第 1 / 1300 题</span>
+                <span class="q-badge" id="qChapter"></span>
+                <span class="q-badge" id="qTopic"></span>
+                <span class="q-badge type-single" id="qType"></span>
+              </div>
+              <div class="q-actions">
+                <button type="button" class="btn-mini" id="btnShowAnswer" hidden>显示答案</button>
+                <button type="button" class="btn-mini" id="btnRedo" hidden>重做本题</button>
+                <button type="button" class="btn-mini" id="btnRemoveWrong" hidden>移出错题本</button>
+                <button type="button" class="btn-mini" id="btnPrev">← 上一题</button>
+                <button type="button" class="btn-mini" id="btnNext">下一题 →</button>
+              </div>
+            </div>
+            <div class="q-title" id="qTitle"></div>
+            <div class="q-img" id="qImgWrap" hidden><img id="qImg" alt="题目配图" loading="lazy" decoding="async"></div>
+            <div class="q-options" id="qOptions"></div>
+            <div class="q-submit-row" id="qSubmitRow" hidden>
+              <button type="button" class="btn-submit-answer" id="btnSubmitAnswer">提交答案</button>
+              <span class="hint">多选题：请选择所有正确选项后提交；也可以按 Enter 提交。</span>
+            </div>
+            <div class="q-feedback" id="qFeedback" hidden></div>
+            <div class="q-explain" id="qExplain" hidden></div>
+            <div class="q-footer">
+              <span id="qMetaId"></span>
+              <span id="qMetaMode"></span>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="big" id="emptyIcon">📭</div>
+            <h4 id="emptyTitle">没有符合条件的题目</h4>
+            <p id="emptyDesc">试试调整章节、考点或搜索关键词。</p>
+            <button type="button" class="btn-primary" id="emptyAction">去顺序练习</button>
+          </div>
+        </div>
+
+        <aside class="practice-aside">
+          <div class="aside-card">
+            <h4>📊 我的练习数据</h4>
+            <div class="stat-line"><span>已练题目</span><b id="asideDone">0</b></div>
+            <div class="stat-line"><span>正确率</span><b id="asideAcc">—</b></div>
+            <div class="stat-line"><span>错题本</span><b id="asideWrong">0</b></div>
+            <button type="button" class="btn-ghost" id="btnClearWrong">清空错题本</button>
+          </div>
+          <div class="aside-card" id="examNavCard" hidden>
+            <h4>📝 答题卡（50 题）</h4>
+            <div class="exam-nav" id="examNav"></div>
+            <button type="button" class="btn-primary" id="btnSubmitExam" style="width:100%;">交卷</button>
+          </div>
+          <div class="aside-card">
+            <h4>⌨ 操作提示</h4>
+            <p>单选题：点击选项立即判卷。</p>
+            <p>多选题：点击选项选中 / 取消，再点「提交答案」。</p>
+            <p>键盘：<b>← / →</b> 上一题 / 下一题；<b>1–6</b> 或 <b>A–F</b> 选择选项；<b>Enter</b> 提交多选答案。</p>
+            <p>背题模式：直接显示正确答案和解析，适合快速过题。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>说明：</b>本网页为本地离线学习页面，题库、题目图片来自东方时尚 APP「科目三理论」全真题库（1300 题，536 张题图），仅供个人学习参考；具体考试规则、考场安排和题库更新以驾校 / 交管 12123 最新通知为准。学习记录保存在本机浏览器 localStorage 中。
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.THEORY_DATA;
+  if (!DATA) {
+    document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif;">题库数据加载失败，请确认 data.js 与 index.html 在同一文件夹。</div>';
+    return;
+  }
+  var QUESTIONS = DATA.questions;
+  var META = DATA.meta;
+  var QMAP = {};
+  var CHAPTER_NAME = {};
+  QUESTIONS.forEach(function (q) { QMAP[q.id] = q; });
+  META.chapters.forEach(function (ch) { CHAPTER_NAME[ch.no] = ch.name; });
+
+  var STORE_KEY = 'dfss_theory_progress_v1';
+
+  // ---------- local storage ----------
+  var store = { records: {}, wrong: {} };
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.records) store.records = parsed.records;
+      if (parsed && parsed.wrong) store.wrong = parsed.wrong;
+    }
+  } catch (e) { /* ignore */ }
+
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* ignore */ }
+  }
+
+  var state = {
+    mode: 'seq',
+    queue: [],
+    idx: 0,
+    filters: { chapter: 0, topic: '', type: -1, search: '' },
+    answered: false,
+    selected: '',
+    pending: [],
+    exam: null,
+    examTimer: null,
+    searchTimer: null
+  };
+
+  // ---------- DOM ----------
+  function $(id) { return document.getElementById(id); }
+  var elQIndex = $('qIndex'), elQChapter = $('qChapter'), elQTopic = $('qTopic'), elQType = $('qType');
+  var elQTitle = $('qTitle'), elQImgWrap = $('qImgWrap'), elQImg = $('qImg'), elQOptions = $('qOptions');
+  var elSubmitRow = $('qSubmitRow'), elFeedback = $('qFeedback'), elExplain = $('qExplain');
+  var elBtnPrev = $('btnPrev'), elBtnNext = $('btnNext'), elBtnShowAnswer = $('btnShowAnswer');
+  var elBtnRedo = $('btnRedo'), elBtnRemoveWrong = $('btnRemoveWrong'), elBtnSubmitAnswer = $('btnSubmitAnswer');
+  var elQuestionCard = $('questionCard'), elEmptyState = $('emptyState'), elEmptyIcon = $('emptyIcon');
+  var elEmptyTitle = $('emptyTitle'), elEmptyDesc = $('emptyDesc'), elEmptyAction = $('emptyAction');
+  var elMetaId = $('qMetaId'), elMetaMode = $('qMetaMode');
+  var elFilterBar = $('filterBar'), elExamBar = $('examBar'), elExamResult = $('examResult');
+  var elExamNav = $('examNav'), elExamNavCard = $('examNavCard');
+  var elExamTime = $('examTime'), elExamAnswered = $('examAnswered');
+  var elFChapter = $('fChapter'), elFTopic = $('fTopic'), elFType = $('fType'), elFSearch = $('fSearch');
+
+  // ---------- helpers ----------
+  function lettersOf(q) {
+    var arr = [];
+    for (var i = 0; i < q.o.length; i++) arr.push(String.fromCharCode(65 + i));
+    return arr;
+  }
+  function sortLetters(s) {
+    return s.split('').sort().join('');
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function updateStats() {
+    var done = 0, correct = 0;
+    Object.keys(store.records).forEach(function (k) {
+      done++;
+      if (store.records[k] && store.records[k].ok) correct++;
+    });
+    var wrongN = Object.keys(store.wrong).length;
+    var acc = done ? Math.round(correct / done * 100) + '%' : '—';
+    $('globalProgress').textContent = '已练 ' + done + ' / ' + META.total + ' 题';
+    $('asideDone').textContent = done;
+    $('asideAcc').textContent = acc;
+    $('asideWrong').textContent = wrongN;
+    $('wrongCount').textContent = wrongN;
+    $('sideDone').textContent = done;
+    $('sideAcc').textContent = acc;
+    $('sideWrong').textContent = wrongN;
+  }
+
+  // ---------- filters ----------
+  function initFilters() {
+    var chOpts = ['<option value="0">全部章节（' + META.total + ' 题）</option>'];
+    META.chapters.forEach(function (ch) {
+      chOpts.push('<option value="' + ch.no + '">' + esc(ch.name) + '（' + ch.count + '）</option>');
+    });
+    elFChapter.innerHTML = chOpts.join('');
+    elFType.value = '-1';
+    populateTopics();
+  }
+  function populateTopics() {
+    var ch = parseInt(elFChapter.value, 10) || 0;
+    var opts = ['<option value="">全部考点</option>'];
+    META.topics.forEach(function (t) {
+      if (!ch || t.ch === ch) {
+        opts.push('<option value="' + esc(t.name) + '">' + esc(t.name) + '（' + t.count + '）</option>');
+      }
+    });
+    elFTopic.innerHTML = opts.join('');
+    elFTopic.value = '';
+  }
+  function readFilters() {
+    state.filters.chapter = parseInt(elFChapter.value, 10) || 0;
+    state.filters.topic = elFTopic.value || '';
+    state.filters.type = parseInt(elFType.value, 10);
+    if (isNaN(state.filters.type)) state.filters.type = -1;
+    state.filters.search = (elFSearch.value || '').trim().toLowerCase();
+  }
+  function filteredQuestions() {
+    var f = state.filters;
+    return QUESTIONS.filter(function (q) {
+      if (f.chapter && q.c !== f.chapter) return false;
+      if (f.topic && q.t !== f.topic) return false;
+      if (f.type !== -1 && q.ty !== f.type) return false;
+      if (f.search) {
+        var hay = (q.q + ' ' + q.e + ' ' + q.t).toLowerCase();
+        if (hay.indexOf(f.search) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function resetFiltersUI() {
+    elFChapter.value = '0';
+    populateTopics();
+    elFType.value = '-1';
+    elFSearch.value = '';
+    readFilters();
+  }
+
+  // ---------- queue / modes ----------
+  function setMode(mode, skipConfirm) {
+    if (!skipConfirm && state.mode === 'exam' && state.exam && !state.exam.finished) {
+      if (!window.confirm('模拟考试尚未交卷，切换模式将放弃本次考试，确定吗？')) return;
+    }
+    stopExamTimer();
+    state.mode = mode;
+    state.answered = false;
+    state.selected = '';
+    state.pending = [];
+    state.exam = null;
+    document.querySelectorAll('.mode-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+    });
+    elExamResult.hidden = true;
+    elExamResult.innerHTML = '';
+    elExamResult.className = 'exam-result';
+    if (mode === 'exam') {
+      startExam();
+      return;
+    }
+    elFilterBar.hidden = false;
+    elExamBar.hidden = true;
+    elExamNavCard.hidden = true;
+    elQuestionCard.hidden = false;
+    elEmptyState.hidden = true;
+    buildQueue(true);
+  }
+  function buildQueue(resetIdx) {
+    readFilters();
+    var list;
+    if (state.mode === 'wrong') {
+      list = filteredQuestions().filter(function (q) { return !!store.wrong[q.id]; });
+      list.sort(function (a, b) { return a.s - b.s; });
+    } else if (state.mode === 'random') {
+      list = shuffle(filteredQuestions());
+    } else {
+      list = filteredQuestions();
+      list.sort(function (a, b) { return a.s - b.s; });
+    }
+    state.queue = list;
+    if (resetIdx) state.idx = 0;
+    if (state.idx >= state.queue.length) state.idx = Math.max(0, state.queue.length - 1);
+    state.answered = false;
+    state.selected = '';
+    state.pending = [];
+    renderQuestion(false);
+    updateNavButtons();
+  }
+  function updateNavButtons() {
+    if (state.mode === 'exam') {
+      var e = state.exam;
+      if (!e) return;
+      elBtnPrev.disabled = e.idx <= 0;
+      elBtnNext.disabled = e.idx >= e.qs.length - 1;
+      return;
+    }
+    elBtnPrev.disabled = state.idx <= 0;
+    elBtnNext.disabled = state.queue.length === 0 || state.idx >= state.queue.length - 1;
+  }
+
+  // ---------- render practice question ----------
+  function renderQuestion(scrollToTop) {
+    if (state.mode === 'exam') { renderExamQuestion(); return; }
+    var q = state.queue[state.idx];
+    if (!q) {
+      elQuestionCard.hidden = true;
+      elEmptyState.hidden = false;
+      if (state.mode === 'wrong') {
+        elEmptyIcon.textContent = '🎉';
+        elEmptyTitle.textContent = '错题本目前是空的';
+        elEmptyDesc.textContent = '答错的题会自动进入错题本；答对后会自动移出。现在去顺序练习吧。';
+        elEmptyAction.textContent = '去顺序练习';
+      } else {
+        elEmptyIcon.textContent = '🔍';
+        elEmptyTitle.textContent = '没有符合条件的题目';
+        elEmptyDesc.textContent = '试试调整章节、考点、题型或搜索关键词。';
+        elEmptyAction.textContent = '重置筛选';
+      }
+      return;
+    }
+    elEmptyState.hidden = true;
+    elQuestionCard.hidden = false;
+
+    renderQuestionHeader(q);
+    elQTitle.textContent = q.q;
+
+    // image
+    if (q.img) {
+      elQImgWrap.hidden = false;
+      elQImg.onerror = function () {
+        elQImgWrap.hidden = true;
+      };
+      elQImg.src = 'assets/q_imgs/' + q.id + '.jpg';
+      elQImg.alt = '第 ' + q.s + ' 题配图';
+    } else {
+      elQImgWrap.hidden = true;
+      elQImg.removeAttribute('src');
+    }
+
+    var record = store.records[q.id];
+    var displaySel = null;
+    if (state.mode === 'study') {
+      displaySel = q.a; // study shows answer directly
+    } else if (state.answered) {
+      displaySel = state.selected;
+    } else if (state.mode !== 'wrong' && record) {
+      displaySel = record.sel;
+    }
+
+    var showAnswer = displaySel !== null;
+    var isStudy = state.mode === 'study';
+    var isCorrect = showAnswer && sortLetters(displaySel) === q.a;
+
+    renderOptions(q, displaySel, showAnswer, isStudy);
+    renderFeedback(q, displaySel, showAnswer, isStudy, isCorrect);
+
+    // submit row only for fresh multi-choice (not study, not answered)
+    var freshMulti = !showAnswer && !isStudy && q.ty === 1;
+    elSubmitRow.hidden = !freshMulti;
+    elBtnSubmitAnswer.disabled = state.pending.length === 0;
+
+    // action buttons visibility
+    elBtnShowAnswer.hidden = true; // answers revealed on submit; study mode auto-shows
+    elBtnRedo.hidden = !(showAnswer && !isStudy && !(state.mode === 'wrong' && !state.answered && record));
+    elBtnRemoveWrong.hidden = !(state.mode === 'wrong' && !!store.wrong[q.id]);
+
+    elMetaId.textContent = '原题 ID：' + q.id + ' · 题库序号 #' + q.s;
+    elMetaMode.textContent = modeLabel();
+    updateNavButtons();
+    if (scrollToTop) {
+      var cardTop = elQuestionCard.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: cardTop, behavior: 'smooth' });
+    }
+  }
+  function modeLabel() {
+    var names = { seq: '顺序练习', random: '随机练习', study: '背题模式', wrong: '错题本', exam: '模拟考试' };
+    return names[state.mode] || '';
+  }
+  function renderQuestionHeader(q) {
+    if (state.mode === 'exam' && state.exam) {
+      elQIndex.textContent = '第 ' + (state.exam.idx + 1) + ' / ' + state.exam.qs.length + ' 题';
+    } else {
+      elQIndex.textContent = '第 ' + (state.idx + 1) + ' / ' + state.queue.length + ' 题';
+    }
+    elQChapter.textContent = '第' + q.c + '章';
+    elQChapter.title = CHAPTER_NAME[q.c] || '';
+    elQTopic.textContent = q.t;
+    elQType.textContent = q.ty === 1 ? '多选题' : '单选题';
+    elQType.className = 'q-badge ' + (q.ty === 1 ? 'type-multi' : 'type-single');
+  }
+  function renderOptions(q, displaySel, showAnswer, isStudy) {
+    var letters = lettersOf(q);
+    var html = '';
+    var correctSet = q.a.split('');
+    var selSet = displaySel ? displaySel.split('') : (state.pending || []);
+    letters.forEach(function (L, i) {
+      var cls = 'opt-btn';
+      var mark = '';
+      if (showAnswer) {
+        if (correctSet.indexOf(L) !== -1) {
+          cls += ' correct';
+          mark = '✓';
+        } else if (selSet.indexOf(L) !== -1) {
+          cls += ' wrong';
+          mark = '✕';
+        }
+      } else if (selSet.indexOf(L) !== -1) {
+        cls += ' selected';
+      }
+      html += '<button type="button" class="' + cls + '" data-key="' + L + '"' + (showAnswer ? ' disabled' : '') + '>' +
+        '<span class="opt-key">' + L + '</span>' +
+        '<span class="opt-text">' + esc(q.o[i]) + '</span>' +
+        '<span class="opt-mark">' + mark + '</span></button>';
+    });
+    elQOptions.innerHTML = html;
+    var btns = elQOptions.querySelectorAll('.opt-btn');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        var key = btn.getAttribute('data-key');
+        handleOptionClick(q, key);
+      });
+    });
+  }
+  function renderFeedback(q, displaySel, showAnswer, isStudy, isCorrect) {
+    if (!showAnswer) {
+      elFeedback.hidden = true;
+      elExplain.hidden = true;
+      return;
+    }
+    elFeedback.hidden = false;
+    elExplain.hidden = false;
+    var expText = q.e ? q.e : '暂无解析';
+    if (isStudy) {
+      elFeedback.className = 'q-feedback study';
+      elFeedback.textContent = '📖 背题模式 · 正确答案：' + q.a + (q.ty === 1 ? '（多选）' : '');
+      elExplain.innerHTML = '<span class="exp-label">解析</span>' + esc(expText);
+    } else if (isCorrect) {
+      elFeedback.className = 'q-feedback ok';
+      elFeedback.textContent = '✅ 回答正确！正确答案：' + q.a;
+      elExplain.innerHTML = '<span class="exp-label">解析</span>' + esc(expText);
+    } else {
+      elFeedback.className = 'q-feedback bad';
+      elFeedback.textContent = '❌ 回答错误。你的答案：' + (displaySel || '未选') + '　正确答案：' + q.a;
+      elExplain.innerHTML = '<span class="exp-label">解析</span>' + esc(expText);
+    }
+  }
+
+  // ---------- practice answering ----------
+  function handleOptionClick(q, key) {
+    if (state.mode === 'study') return;
+    if (state.mode === 'exam') { examChoose(q, key); return; }
+    // if already showing a stored answer -> do nothing (buttons disabled anyway)
+    if (state.answered) return;
+    if (state.mode !== 'wrong' && store.records[q.id]) return;
+
+    if (q.ty === 0) {
+      submitPractice(q, key);
+    } else {
+      var arr = state.pending.slice();
+      var pos = arr.indexOf(key);
+      if (pos === -1) arr.push(key); else arr.splice(pos, 1);
+      arr.sort();
+      state.pending = arr;
+      // re-render options only to preserve selected state
+      renderOptions(q, null, false, false);
+      elBtnSubmitAnswer.disabled = arr.length === 0;
+    }
+  }
+  function submitPractice(q, sel) {
+    if (!sel) return;
+    sel = sortLetters(sel);
+    var ok = sel === q.a;
+    store.records[q.id] = { sel: sel, ok: ok };
+    if (ok) delete store.wrong[q.id];
+    else store.wrong[q.id] = true;
+    saveStore();
+    updateStats();
+    state.answered = true;
+    state.selected = sel;
+    state.pending = [];
+    renderQuestion(false);
+  }
+  function submitCurrentMulti() {
+    if (state.mode === 'exam') return;
+    var q = state.queue[state.idx];
+    if (!q || q.ty !== 1) return;
+    if (state.answered || (state.mode !== 'wrong' && store.records[q.id])) return;
+    if (!state.pending.length) return;
+    submitPractice(q, state.pending.join(''));
+  }
+
+  // ---------- exam mode ----------
+  function startExam() {
+    stopExamTimer();
+    state.mode = 'exam';
+    state.exam = {
+      qs: shuffle(QUESTIONS).slice(0, 50),
+      idx: 0,
+      answers: {},
+      finished: false,
+      result: null,
+      startedAt: Date.now()
+    };
+    elFilterBar.hidden = true;
+    elExamBar.hidden = false;
+    elExamNavCard.hidden = false;
+    elExamResult.hidden = true;
+    elExamResult.innerHTML = '';
+    elExamResult.className = 'exam-result';
+    elQuestionCard.hidden = false;
+    elEmptyState.hidden = true;
+    elExamTime.textContent = '00:00';
+    elExamAnswered.textContent = '0';
+    elExamResult.hidden = true;
+    state.examTimer = setInterval(updateExamTimer, 1000);
+    renderExamQuestion();
+    updateExamNav();
+    updateStats();
+  }
+  function stopExamTimer() {
+    if (state.examTimer) { clearInterval(state.examTimer); state.examTimer = null; }
+  }
+  function updateExamTimer() {
+    if (!state.exam || state.exam.finished) return;
+    var sec = Math.floor((Date.now() - state.exam.startedAt) / 1000);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    elExamTime.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function examChoose(q, key) {
+    var e = state.exam;
+    if (!e || e.finished) return;
+    var cur = e.answers[q.id] || '';
+    if (q.ty === 0) {
+      e.answers[q.id] = key;
+    } else {
+      var arr = cur.split('');
+      var pos = arr.indexOf(key);
+      if (pos === -1) arr.push(key); else arr.splice(pos, 1);
+      arr.sort();
+      if (arr.length) e.answers[q.id] = arr.join(''); else delete e.answers[q.id];
+    }
+    renderExamOptions(q);
+    updateExamNav();
+    updateExamBar();
+  }
+  function updateExamBar() {
+    if (!state.exam) return;
+    var n = Object.keys(state.exam.answers).length;
+    elExamAnswered.textContent = String(n);
+  }
+  function renderExamQuestion(scrollToTop) {
+    var e = state.exam;
+    if (!e) return;
+    if (e.finished && e.result) renderExamResult();
+    if (e.idx < 0) e.idx = 0;
+    if (e.idx >= e.qs.length) e.idx = e.qs.length - 1;
+    var q = e.qs[e.idx];
+    renderQuestionHeader(q);
+    elQTitle.textContent = q.q;
+    if (q.img) {
+      elQImgWrap.hidden = false;
+      elQImg.onerror = function () { elQImgWrap.hidden = true; };
+      elQImg.src = 'assets/q_imgs/' + q.id + '.jpg';
+      elQImg.alt = '第 ' + q.s + ' 题配图';
+    } else {
+      elQImgWrap.hidden = true;
+      elQImg.removeAttribute('src');
+    }
+    renderExamOptions(q);
+    elSubmitRow.hidden = true;
+    elBtnShowAnswer.hidden = true;
+    elBtnRedo.hidden = true;
+    elBtnRemoveWrong.hidden = true;
+    elFeedback.hidden = true;
+    elExplain.hidden = true;
+    if (e.finished) {
+      var ans = e.answers[q.id] || '';
+      var ok = ans === q.a;
+      elFeedback.hidden = false;
+      if (!ans) {
+        elFeedback.className = 'q-feedback bad';
+        elFeedback.textContent = '⬜ 本题未作答　正确答案：' + q.a;
+      } else if (ok) {
+        elFeedback.className = 'q-feedback ok';
+        elFeedback.textContent = '✅ 回答正确！正确答案：' + q.a;
+      } else {
+        elFeedback.className = 'q-feedback bad';
+        elFeedback.textContent = '❌ 回答错误。你的答案：' + ans + '　正确答案：' + q.a;
+      }
+      elExplain.hidden = false;
+      elExplain.innerHTML = '<span class="exp-label">解析</span>' + esc(q.e || '暂无解析');
+    }
+    elMetaId.textContent = '原题 ID：' + q.id + ' · 题库序号 #' + q.s;
+    elMetaMode.textContent = '模拟考试 · 随机抽题 50 题';
+    updateNavButtons();
+    updateExamBar();
+    updateExamNav();
+    if (scrollToTop) {
+      var cardTop = elQuestionCard.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: cardTop, behavior: 'smooth' });
+    }
+  }
+  function renderExamOptions(q) {
+    var e = state.exam;
+    var selSet = (e.answers[q.id] || '').split('').filter(Boolean);
+    var finished = e.finished;
+    var correctSet = q.a.split('');
+    var html = '';
+    lettersOf(q).forEach(function (L, i) {
+      var cls = 'opt-btn';
+      var mark = '';
+      if (finished) {
+        if (correctSet.indexOf(L) !== -1) { cls += ' correct'; mark = '✓'; }
+        else if (selSet.indexOf(L) !== -1) { cls += ' wrong'; mark = '✕'; }
+      } else if (selSet.indexOf(L) !== -1) {
+        cls += ' selected';
+      }
+      html += '<button type="button" class="' + cls + '" data-key="' + L + '"' + (finished ? ' disabled' : '') + '>' +
+        '<span class="opt-key">' + L + '</span>' +
+        '<span class="opt-text">' + esc(q.o[i]) + '</span>' +
+        '<span class="opt-mark">' + mark + '</span></button>';
+    });
+    elQOptions.innerHTML = html;
+    elQOptions.querySelectorAll('.opt-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        examChoose(q, btn.getAttribute('data-key'));
+      });
+    });
+  }
+  function updateExamNav() {
+    var e = state.exam;
+    if (!e) return;
+    var html = '';
+    e.qs.forEach(function (q, i) {
+      var cls = '';
+      var ans = e.answers[q.id] || '';
+      if (e.finished) {
+        if (!ans) cls = 'unanswered';
+        else if (ans === q.a) cls = 'correct';
+        else cls = 'wrong';
+      } else if (ans) {
+        cls = 'answered';
+      }
+      if (i === e.idx) cls += ' current';
+      html += '<button type="button" class="' + cls + '" data-i="' + i + '">' + (i + 1) + '</button>';
+    });
+    elExamNav.innerHTML = html;
+    elExamNav.querySelectorAll('button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-i'), 10);
+        e.idx = i;
+        renderExamQuestion(true);
+      });
+    });
+  }
+  function gradeExam() {
+    var e = state.exam;
+    var correct = 0, wrong = 0, unanswered = 0;
+    var wrongQs = [];
+    e.qs.forEach(function (q) {
+      var ans = e.answers[q.id] || '';
+      if (!ans) { unanswered++; return; }
+      if (ans === q.a) { correct++; } else { wrong++; wrongQs.push(q.id); }
+      // 同步到练习记录 / 错题本
+      if (ans) {
+        var ok = ans === q.a;
+        store.records[q.id] = { sel: ans, ok: ok };
+        if (ok) delete store.wrong[q.id]; else store.wrong[q.id] = true;
+      }
+    });
+    saveStore();
+    updateStats();
+    var score = correct * 2;
+    return { score: score, correct: correct, wrong: wrong, unanswered: unanswered, total: 50, pass: score >= 90, wrongQs: wrongQs };
+  }
+  function submitExam() {
+    var e = state.exam;
+    if (!e || e.finished) return;
+    var answered = Object.keys(e.answers).length;
+    var left = e.qs.length - answered;
+    if (left > 0) {
+      if (!window.confirm('还有 ' + left + ' 题未作答，确定交卷吗？未作答按错误计分。')) return;
+    }
+    e.finished = true;
+    stopExamTimer();
+    e.result = gradeExam();
+    renderExamResult();
+    renderExamQuestion();
+    updateExamNav();
+    elExamResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function renderExamResult() {
+    var e = state.exam;
+    if (!e || !e.result) return;
+    var r = e.result;
+    elExamResult.hidden = false;
+    elExamResult.className = 'exam-result ' + (r.pass ? 'pass' : 'fail');
+    var verdict = r.pass ? '🎉 考试合格！' : '😥 未达到 90 分，继续加油';
+    var html = '<div class="score-row"><span class="score">' + r.score + ' 分</span><span class="verdict">' + verdict + '</span></div>' +
+      '<p>共 50 题 × 2 分 · 正确 <b>' + r.correct + '</b> 题 · 错误 <b>' + r.wrong + '</b> 题 · 未答 <b>' + r.unanswered + '</b> 题（最多错 5 题）</p>' +
+      '<p>错过 / 答错的题目已自动加入错题本；现在可以在左侧答题卡查看每题对错，或点错题查看解析。</p>' +
+      '<div class="res-actions">';
+    if (r.wrongQs.length > 0) {
+      html += '<button type="button" class="btn-primary" id="btnReviewWrong">查看第一道错题</button>';
+    }
+    html += '<button type="button" class="btn-ghost" id="btnRestartExam">重新开始模拟</button>' +
+      '<button type="button" class="btn-ghost" id="btnExitExam">返回顺序练习</button></div>';
+    elExamResult.innerHTML = html;
+    var rw = $('btnReviewWrong');
+    if (rw) {
+      rw.addEventListener('click', function () {
+        for (var i = 0; i < e.qs.length; i++) {
+          var q = e.qs[i];
+          var ans = e.answers[q.id] || '';
+          if (ans !== q.a) {
+            e.idx = i;
+            renderExamQuestion(true);
+            break;
+          }
+        }
+      });
+    }
+    $('btnRestartExam').addEventListener('click', function () {
+      if (window.confirm('重新开始一套新的 50 题模拟考试？')) startExam();
+    });
+    $('btnExitExam').addEventListener('click', function () {
+      resetFiltersUI();
+      setMode('seq', true);
+    });
+  }
+
+  // ---------- navigation ----------
+  function goRel(delta) {
+    if (state.mode === 'exam') {
+      var e = state.exam;
+      if (!e) return;
+      var ni = e.idx + delta;
+      if (ni < 0 || ni >= e.qs.length) return;
+      e.idx = ni;
+      renderExamQuestion(true);
+      return;
+    }
+    var ni2 = state.idx + delta;
+    if (ni2 < 0 || ni2 >= state.queue.length) return;
+    state.idx = ni2;
+    state.answered = false;
+    state.selected = '';
+    state.pending = [];
+    renderQuestion(true);
+  }
+
+  // ---------- events ----------
+  document.querySelectorAll('.mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-mode');
+      if (mode === state.mode) {
+        if (mode === 'random') { setMode('random'); }
+        else if (mode === 'exam') {
+          if (state.exam && state.exam.finished) startExam();
+        }
+        return;
+      }
+      setMode(mode);
+    });
+  });
+
+  elFChapter.addEventListener('change', function () {
+    populateTopics();
+    buildQueue(true);
+    if (state.mode === 'wrong') return;
+  });
+  elFTopic.addEventListener('change', function () { buildQueue(true); });
+  elFType.addEventListener('change', function () { buildQueue(true); });
+  elFSearch.addEventListener('input', function () {
+    if (state.searchTimer) clearTimeout(state.searchTimer);
+    state.searchTimer = setTimeout(function () { buildQueue(true); }, 260);
+  });
+  $('btnResetFilter').addEventListener('click', function () {
+    resetFiltersUI();
+    if (state.mode !== 'exam') buildQueue(true);
+  });
+
+  elBtnPrev.addEventListener('click', function () { goRel(-1); });
+  elBtnNext.addEventListener('click', function () { goRel(1); });
+  elBtnSubmitAnswer.addEventListener('click', submitCurrentMulti);
+  elBtnShowAnswer.addEventListener('click', function () {
+    var q = state.queue[state.idx];
+    if (!q) return;
+    state.answered = true;
+    state.selected = q.a;
+    renderQuestion(false);
+  });
+  elBtnRedo.addEventListener('click', function () {
+    if (state.mode === 'exam') return;
+    var q = state.queue[state.idx];
+    if (!q) return;
+    if (store.records[q.id]) {
+      delete store.records[q.id];
+      saveStore();
+      updateStats();
+    }
+    state.answered = false;
+    state.selected = '';
+    state.pending = [];
+    renderQuestion(false);
+  });
+  elBtnRemoveWrong.addEventListener('click', function () {
+    var q = state.queue[state.idx];
+    if (!q) return;
+    delete store.wrong[q.id];
+    saveStore();
+    updateStats();
+    if (state.mode === 'wrong') {
+      buildQueue(false);
+    } else {
+      renderQuestion(false);
+    }
+  });
+  $('btnClearWrong').addEventListener('click', function () {
+    if (!Object.keys(store.wrong).length) return;
+    if (!window.confirm('确定清空错题本吗？已练记录和正确率不会清空。')) return;
+    store.wrong = {};
+    saveStore();
+    updateStats();
+    if (state.mode === 'wrong') buildQueue(true);
+    else renderQuestion(false);
+  });
+  $('btnResetAll').addEventListener('click', function () {
+    if (!window.confirm('确定清空全部练习记录（含错题本）吗？此操作不可恢复。')) return;
+    store = { records: {}, wrong: {} };
+    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    updateStats();
+    if (state.mode === 'exam') { setMode('seq', true); return; }
+    buildQueue(true);
+  });
+  $('btnSubmitExamTop').addEventListener('click', submitExam);
+  $('btnSubmitExam').addEventListener('click', submitExam);
+
+  elEmptyAction.addEventListener('click', function () {
+    if (state.mode === 'wrong') {
+      setMode('seq', true);
+    } else {
+      resetFiltersUI();
+      buildQueue(true);
+    }
+  });
+
+  // chapter accordion + jump to practice
+  document.querySelectorAll('.chapter-head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var card = head.closest('.chapter-card');
+      var open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.querySelectorAll('[data-practice-chapter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ch = parseInt(btn.getAttribute('data-practice-chapter'), 10);
+      if (state.mode === 'exam' && state.exam && !state.exam.finished) {
+        if (!window.confirm('模拟考试尚未交卷，切换将放弃本次考试，确定吗？')) return;
+      }
+      stopExamTimer();
+      state.mode = 'seq';
+      state.exam = null;
+      state.answered = false;
+      state.selected = '';
+      state.pending = [];
+      // reset UI filters
+      elFChapter.value = String(ch);
+      populateTopics();
+      elFType.value = '-1';
+      elFSearch.value = '';
+      readFilters();
+      document.querySelectorAll('.mode-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-mode') === 'seq');
+      });
+      elFilterBar.hidden = false;
+      elExamBar.hidden = true;
+      elExamNavCard.hidden = true;
+      elExamResult.hidden = true;
+      elExamResult.innerHTML = '';
+      elEmptyState.hidden = true;
+      elQuestionCard.hidden = false;
+      buildQueue(true);
+      $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // keyboard shortcuts
+  document.addEventListener('keydown', function (ev) {
+    var t = ev.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); goRel(-1); return; }
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); goRel(1); return; }
+    var key = ev.key.toUpperCase();
+    var idx = -1;
+    if (key >= '1' && key <= '6') idx = parseInt(key, 10) - 1;
+    else if (key >= 'A' && key <= 'F') idx = key.charCodeAt(0) - 65;
+    if (idx >= 0) {
+      var q = state.mode === 'exam' ? (state.exam && state.exam.qs[state.exam.idx]) : state.queue[state.idx];
+      if (!q) return;
+      var letters = lettersOf(q);
+      if (idx < letters.length) {
+        ev.preventDefault();
+        handleOptionClick(q, letters[idx]);
+      }
+      return;
+    }
+    if (ev.key === 'Enter') {
+      if (state.mode === 'exam') { ev.preventDefault(); if (state.exam && !state.exam.finished) goRel(1); }
+      else {
+        var q2 = state.queue[state.idx];
+        if (q2 && q2.ty === 1 && !state.answered && !(state.mode !== 'wrong' && store.records[q2.id])) {
+          ev.preventDefault();
+          submitCurrentMulti();
+        }
+      }
+    }
+  });
+
+  // scroll spy + progress bar
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var progress = $('progress');
+  function onScroll() {
+    var y = window.scrollY + 150;
+    var activeIdx = 0;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].offsetTop <= y) activeIdx = i;
+    }
+    navLinks.forEach(function (a, i) { a.classList.toggle('active', i === activeIdx); });
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    progress.style.width = max > 0 ? ((doc.scrollTop / max) * 100) + '%' : '0%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  // ---------- init ----------
+  initFilters();
+  readFilters();
+  updateStats();
+  buildQueue(true);
+  onScroll();
+})();
+</script>
+</body>
+</html>

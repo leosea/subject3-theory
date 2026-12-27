@@ -982,7 +982,7 @@
     <div class="section-head">
       <div class="eyebrow">STEP 04 · 题库练习</div>
       <h3><span class="num">04</span>1300 题互动练习</h3>
-      <p>支持顺序练习、随机练习、背题模式、错题本和 50 题模拟考试。单选点击选项自动判卷，多选选好后点「提交答案」；学习记录自动保存在本机浏览器。</p>
+      <p>支持顺序练习、随机练习、背题模式、错题本、额外题库和 50 题模拟考试。单选点击选项自动判卷，多选选好后点「提交答案」；学习记录自动保存在本机浏览器。</p>
     </div>
 
     <div class="practice-shell" id="practiceShell">
@@ -992,6 +992,7 @@
         <button type="button" class="mode-btn" data-mode="study">背题模式</button>
         <button type="button" class="mode-btn" data-mode="exam">模拟考试 50 题</button>
         <button type="button" class="mode-btn" data-mode="wrong">错题本 <em id="wrongCount">0</em></button>
+        <button type="button" class="mode-btn" data-mode="extra" title="从全部题目中筛出的、需要记忆具体知识信息才能答对的题目">额外题库 <em id="extraCount">0</em></button>
         <span class="global-progress" id="globalProgress">已练 0 / 1300 题</span>
       </div>
 
@@ -1089,6 +1090,7 @@
 </main>
 
 <script src="data.js"></script>
+<script src="extra_bank.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1104,6 +1106,24 @@
   var CHAPTER_NAME = {};
   QUESTIONS.forEach(function (q) { QMAP[q.id] = q; });
   META.chapters.forEach(function (ch) { CHAPTER_NAME[ch.no] = ch.name; });
+
+  // 额外题库：需记忆具体知识才能答对的题目子集（由 extra_bank.js 提供 ID 列表）
+  var EXTRA_QUESTIONS = (function () {
+    var ids = window.EXTRA_BANK_IDS;
+    if (!Array.isArray(ids)) return [];
+    var seen = {};
+    var list = [];
+    ids.forEach(function (id) {
+      var key = String(id);
+      if (seen[key]) return;
+      seen[key] = true;
+      if (QMAP[id]) list.push(QMAP[id]);
+    });
+    list.sort(function (a, b) { return a.s - b.s; });
+    return list;
+  })();
+  var EXTRA_SET = {};
+  EXTRA_QUESTIONS.forEach(function (q) { EXTRA_SET[q.id] = true; });
 
   var STORE_KEY = 'dfss_theory_progress_v1';
 
@@ -1180,7 +1200,12 @@
     });
     var wrongN = Object.keys(store.wrong).length;
     var acc = done ? Math.round(correct / done * 100) + '%' : '—';
-    $('globalProgress').textContent = '已练 ' + done + ' / ' + META.total + ' 题';
+    var extraDone = 0;
+    EXTRA_QUESTIONS.forEach(function (q) { if (store.records[q.id]) extraDone++; });
+    $('globalProgress').textContent = state.mode === 'extra'
+      ? '额外题库已练 ' + extraDone + ' / ' + EXTRA_QUESTIONS.length + ' 题'
+      : '已练 ' + done + ' / ' + META.total + ' 题';
+    $('extraCount').textContent = EXTRA_QUESTIONS.length;
     $('asideDone').textContent = done;
     $('asideAcc').textContent = acc;
     $('asideWrong').textContent = wrongN;
@@ -1218,9 +1243,9 @@
     if (isNaN(state.filters.type)) state.filters.type = -1;
     state.filters.search = (elFSearch.value || '').trim().toLowerCase();
   }
-  function filteredQuestions() {
+  function filteredQuestions(base) {
     var f = state.filters;
-    return QUESTIONS.filter(function (q) {
+    return (base || QUESTIONS).filter(function (q) {
       if (f.chapter && q.c !== f.chapter) return false;
       if (f.topic && q.t !== f.topic) return false;
       if (f.type !== -1 && q.ty !== f.type) return false;
@@ -1266,12 +1291,16 @@
     elQuestionCard.hidden = false;
     elEmptyState.hidden = true;
     buildQueue(true);
+    updateStats();
   }
   function buildQueue(resetIdx) {
     readFilters();
     var list;
     if (state.mode === 'wrong') {
       list = filteredQuestions().filter(function (q) { return !!store.wrong[q.id]; });
+      list.sort(function (a, b) { return a.s - b.s; });
+    } else if (state.mode === 'extra') {
+      list = filteredQuestions(EXTRA_QUESTIONS);
       list.sort(function (a, b) { return a.s - b.s; });
     } else if (state.mode === 'random') {
       list = shuffle(filteredQuestions());
@@ -1312,6 +1341,18 @@
         elEmptyTitle.textContent = '错题本目前是空的';
         elEmptyDesc.textContent = '答错的题会自动进入错题本；答对后会自动移出。现在去顺序练习吧。';
         elEmptyAction.textContent = '去顺序练习';
+      } else if (state.mode === 'extra') {
+        if (!EXTRA_QUESTIONS.length) {
+          elEmptyIcon.textContent = '📭';
+          elEmptyTitle.textContent = '额外题库暂无题目';
+          elEmptyDesc.textContent = '未加载到有效题目列表，请检查 extra_bank.js。';
+          elEmptyAction.textContent = '去顺序练习';
+        } else {
+          elEmptyIcon.textContent = '🔍';
+          elEmptyTitle.textContent = '额外题库里没有符合条件的题目';
+          elEmptyDesc.textContent = '试试调整章节、考点、题型或搜索关键词。';
+          elEmptyAction.textContent = '重置筛选';
+        }
       } else {
         elEmptyIcon.textContent = '🔍';
         elEmptyTitle.textContent = '没有符合条件的题目';
@@ -1375,7 +1416,7 @@
     }
   }
   function modeLabel() {
-    var names = { seq: '顺序练习', random: '随机练习', study: '背题模式', wrong: '错题本', exam: '模拟考试' };
+    var names = { seq: '顺序练习', random: '随机练习', study: '背题模式', wrong: '错题本', extra: '额外题库', exam: '模拟考试' };
     return names[state.mode] || '';
   }
   function renderQuestionHeader(q) {
@@ -1841,7 +1882,7 @@
   $('btnSubmitExam').addEventListener('click', submitExam);
 
   elEmptyAction.addEventListener('click', function () {
-    if (state.mode === 'wrong') {
+    if (state.mode === 'wrong' || (state.mode === 'extra' && !EXTRA_QUESTIONS.length)) {
       setMode('seq', true);
     } else {
       resetFiltersUI();

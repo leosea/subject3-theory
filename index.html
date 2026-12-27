@@ -1218,7 +1218,7 @@
   // ---------- filters ----------
   function initFilters() {
     var chOpts = ['<option value="0">全部章节（' + META.total + ' 题）</option>'];
-    META.chapters.forEach(function (ch) {
+    META.chapters.slice().sort(function (a, b) { return a.no - b.no; }).forEach(function (ch) {
       chOpts.push('<option value="' + ch.no + '">' + esc(ch.name) + '（' + ch.count + '）</option>');
     });
     elFChapter.innerHTML = chOpts.join('');

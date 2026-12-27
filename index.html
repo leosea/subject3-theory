@@ -1228,7 +1228,17 @@
   function populateTopics() {
     var ch = parseInt(elFChapter.value, 10) || 0;
     var opts = ['<option value="">全部考点</option>'];
-    META.topics.forEach(function (t) {
+    META.topics.slice().sort(function (a, b) {
+      if (a.ch !== b.ch) return a.ch - b.ch;
+      var ma = String(a.name).match(/^(\d+)\.(\d+)/), mb = String(b.name).match(/^(\d+)\.(\d+)/);
+      if (ma && mb) {
+        var da = parseInt(ma[1], 10) - parseInt(mb[1], 10);
+        if (da) return da;
+        var db = parseInt(ma[2], 10) - parseInt(mb[2], 10);
+        if (db) return db;
+      }
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    }).forEach(function (t) {
       if (!ch || t.ch === ch) {
         opts.push('<option value="' + esc(t.name) + '">' + esc(t.name) + '（' + t.count + '）</option>');
       }
